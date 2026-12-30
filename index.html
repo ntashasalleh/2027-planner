@@ -115,6 +115,7 @@ h3.group:has(+.sticky){margin:18px 4px 12px}
 .daily>.group{margin:18px 4px 10px}
 .daily .card,.daily details{border-left:5px solid var(--accent)}
 .daily h2,.daily summary{color:var(--accent)}
+.every>.group{margin:18px 4px 10px;color:var(--petal1)}.every .card{border-left:5px solid var(--petal1)}
 .health>.group{margin:18px 4px 10px;color:var(--health)}
 .health .card,.health details{border-left:5px solid var(--health)}
 .health h2,.health summary{color:var(--health)}
@@ -229,6 +230,14 @@ details details{margin:0 10px 8px}
 .lbl:has(>.area){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;align-content:center}
 .lbl:has(>.area)>*{grid-column:1}
 .lbl>.area{grid-column:2;grid-row:1/span 6;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;font-style:normal;line-height:1.6;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.lbl:has(>.area){display:flex;flex-direction:column;align-items:flex-start}
+.lbl>.area{order:1;margin-top:1px;padding:0;background:none;font-size:11px}
+.item>.row:not(:has(>.box))>.lbl{padding-left:36px}
+.item>.row:not(:has(>.box))>.chips.wide,.item>.row:not(:has(>.box))>.segs,.item>.row:not(:has(>.box))>.batt{padding-left:36px}
+.item:has(>.row.times,>.row.limitrow)>.pen{align-self:flex-start;margin-top:8px}
+details.sfold{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+.sfold>summary{min-height:48px;padding:8px 14px;font-weight:600}.sfold>summary.sub1{padding-left:28px;font-size:14px;font-weight:400}.sfold>summary .lbl{flex:1}.sfold>summary::after{content:"▾";color:var(--mute);transform:rotate(-90deg)}.sfold[open]>summary::after{transform:none}
+.every .item:has(em.duenow){background:var(--marksoft)}.every .item>.row:has(em.duenow){background:none}
 .icons button[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
 .field{width:100%;min-width:0;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
 .pad{padding:0 14px 14px;display:grid;gap:10px}
@@ -258,7 +267,7 @@ const uid=()=>"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 
 /* The big categories on Today, in the order shown. */
-const CATS={health:"Health & mood",daily:"Daily routine",weekly:"Weekly items",monthly:"Monthly items",every:"Every few weeks"};
+const CATS={health:"Health & mood",daily:"Daily routine",weekly:"Weekly items",monthly:"Monthly items",every:"Every few…"};
 const catOrder=v=>[...new Set([...(Array.isArray(v)?v:[]),...Object.keys(CATS)])].filter(k=>Object.hasOwn(CATS,k));
 /* Goals: category > goal > action item. Older flat goals are moved across once, keeping their ids so ticks stay. */
 const CAT_START=[["wellness","Wellness","🧘"],["career","Career","💼"],["financial","Financial","💰"],["relationships","Relationships","❤️"],["fun","Fun and adventure","✈️"]];
@@ -327,7 +336,7 @@ function setAreas(out,list){
 }
 function clean(p){
   const s=(v,n=200)=>String(v??"").slice(0,n),num=v=>Math.max(0,Math.min(999,Math.floor(+v)||0)),arr=v=>Array.isArray(v)?v:[];
-  const item=x=>({id:s(x.id)||uid(),warn:num(x.warn),due:Math.min(31,Math.max(0,Math.floor(num(x.due)))),due2:Math.min(31,Math.max(0,Math.floor(num(x.due2)))),from:/^\d{4}-\d\d-\d\d$/.test(x.from)?x.from:"",till:/^\d{4}-\d\d-\d\d$/.test(x.till)?x.till:"",once:!!x.once,prev:arr(x.prev).map(v=>s(v)).filter(Boolean),area:s(x.area,40),ic:s(x.ic,12),label:s(x.label),note:s(x.note),goal:num(x.goal),limit:!!x.limit,days:arr(x.days).map(num).filter(d=>d<7),rotate:arr(x.rotate).map(v=>s(v,40)),on:s(x.on,10),alt:/^\d{4}-\d\d-\d\d$/.test(x.alt)?x.alt:"",pick:!!x.pick,cal:!!x.cal,check:arr(x.check).map(c=>({id:s(c.id)||uid(),text:s(c.text,80),cycle:s(c.cycle,20)})).filter(c=>c.text).slice(0,60),every:Math.min(26,Math.max(0,Math.floor(num(x.every)))),times:arr(x.times).map(v=>s(v,12).trim()).filter(Boolean).slice(0,8)});
+  const item=x=>({id:s(x.id)||uid(),warn:num(x.warn),due:Math.min(31,Math.max(0,Math.floor(num(x.due)))),due2:Math.min(31,Math.max(0,Math.floor(num(x.due2)))),from:/^\d{4}-\d\d-\d\d$/.test(x.from)?x.from:"",till:/^\d{4}-\d\d-\d\d$/.test(x.till)?x.till:"",once:!!x.once,prev:arr(x.prev).map(v=>s(v)).filter(Boolean),area:s(x.area,40),ic:s(x.ic,12),label:s(x.label),note:s(x.note),goal:num(x.goal),limit:!!x.limit,days:arr(x.days).map(num).filter(d=>d<7),rotate:arr(x.rotate).map(v=>s(v,40)),on:s(x.on,10),alt:/^\d{4}-\d\d-\d\d$/.test(x.alt)?x.alt:"",pick:!!x.pick,cal:!!x.cal,check:arr(x.check).map(c=>({id:s(c.id)||uid(),text:s(c.text,80),cycle:s(c.cycle,20)})).filter(c=>c.text).slice(0,60),every:Math.min(99,Math.max(0,Math.floor(num(x.every)))),eunit:["d","w","m"].includes(x.eunit)?x.eunit:"w",times:arr(x.times).map(v=>s(v,12).trim()).filter(Boolean).slice(0,8)});
   const groups=v=>arr(v).map(g=>({id:s(g.id)||uid(),title:s(g.title),ic:s(g.ic,12),items:arr(g.items).map(item)}));
   if(!p||!Array.isArray(p.daily)||!Array.isArray(p.weekly))throw new Error("bad");
   const out={layout:2,daily:groups(p.daily),weekly:groups(p.weekly),biweekly:groups(p.biweekly),monthly:groups(p.monthly),
@@ -480,7 +489,16 @@ function lastDone(i,before){
   const ids=[i.id,...(i.prev||[])];
   return Object.keys(S.ticks).reduce((a,k)=>{const m=k.match(/^d(\d{4}-\d\d-\d\d):([^:]+)$/);return m&&ids.includes(m[2])&&m[1]<before&&m[1]>a?m[1]:a},"");
 }
-function nextDue(i,d){const last=lastDone(i,d);return {last,due:iso(last?add(parse(last),7*i.every):add(parse(i.from||YEAR+"-01-01"),7*i.every-1))}}
+const UNIT={d:"day",w:"week",m:"month"};
+const unitOf=i=>UNIT[i.eunit]?i.eunit:"w";
+/* The date one interval after k. A month keeps the same day, or its last day when the month is shorter. */
+function later(k,i){
+  const d=parse(k),u=unitOf(i);if(u!=="m")return iso(add(d,(u==="w"?7:1)*i.every));
+  const y=d.getFullYear(),m=d.getMonth()+1+i.every;return iso(D(y,m,Math.min(d.getDate(),D(y,m+1,0).getDate())));
+}
+/* How many days before the due date the row lights up. */
+const soon=i=>unitOf(i)==="d"?0:6;
+function nextDue(i,d){const last=lastDone(i,d);return {last,due:last?later(last,i):iso(add(parse(later(i.from||YEAR+"-01-01",i)),-1))}}
 const everyShown=()=>{const o=S.plan.everyOrder||[],at=i=>{const n=o.indexOf(i.id);return n<0?o.length:n};return all(S.plan.daily).filter(i=>i.every&&live(i,iso(day))).sort((a,b)=>at(a)-at(b))};
 /* Notes, reminders and to-dos for a day, kept at the top of Daily. An unticked to-do moves along with today.
    They do not count in any score. */
@@ -554,9 +572,9 @@ function everyBox(){
 }
 function dueNote(p,i,view){
   if(i.every){const k=view||iso(day),word=d=>fmt(parse(d),{day:"numeric",month:"short"});
-    if(get("d"+k+":"+i.id))return `<em>Done · next due by ${word(iso(add(parse(k),7*i.every)))}</em>`;
+    if(get("d"+k+":"+i.id))return `<em>Done · next due by ${word(later(k,i))}</em>`;
     const {last,due}=nextDue(i,k),head=last?"Last done "+word(last):"Not done yet";
-    return `<em class="${k>due?"late":iso(add(parse(k),6))>=due?"duenow":""}">${head} · ${k>due?"overdue, was due ":"due by "}${word(due)}</em>`}
+    return `<em class="${k>due?"late":iso(add(parse(k),soon(i)))>=due?"duenow":""}">${head} · ${k>due?"overdue, was due ":"due by "}${word(due)}</em>`}
   if(!/^m\d+:$/.test(p))return "";
   const m=+p.slice(1,-1),days=dueDays(i,m);if(!days.length)return "";
   const twice=all(S.plan.biweekly).includes(i),t=iso(now()),word=d=>fmt(parse(d),{day:"numeric",month:"short"});
@@ -884,7 +902,7 @@ function need(a){
   if(!a.item||aimOf(a)==="own")return a.target;
   const {total,task}=plan(a);if(!task)return 0;
   const i=task.i,weeks=total/7;
-  if(i.every)return Math.max(1,Math.floor(weeks/i.every));
+  if(i.every)return Math.max(1,Math.floor(total/(i.every*{d:1,w:7,m:30.44}[unitOf(i)])));
   if(task.kind==="daily")return Math.max(1,Math.round(weeks*Math.min(+aimOf(a),i.pick?i.days.length:i.alt?3.5:7)));
   if(task.kind==="weekly")return Math.max(1,Math.round(weeks*all(S.plan.weekly).filter(x=>x.label===i.label&&!x.limit&&!x.till).reduce((n,x)=>n+(x.days.length&&dayPick("w",x)?Math.min(x.goal||x.days.length,x.days.length):x.goal||1),0)));
   return Math.max(1,Math.round(total/30.44*(i.goal||1)*(task.kind==="biweekly"?2:1)));
@@ -1009,8 +1027,8 @@ const calAsk=(attr,on,hint)=>`<div class="hint">Show on Calendar?</div><div clas
 function planDates(){
   const out=[];
   S.plan.cats.forEach(c=>c.goals.forEach(g=>flat(g.actions).forEach(a=>{if(a.cal&&a.to){const fin=actionP(a)>=1;out.push({date:a.to,ic:a.ic||g.ic||"🎯",text:actionName(a),sub:(fin?"Done":"Due")+" · "+g.name,done:fin})}})));
-  all(S.plan.daily).filter(i=>i.every&&i.cal).forEach(i=>{const last=lastDone(i,"9999"),due=last?iso(add(parse(last),7*i.every)):nextDue(i,iso(MIN)).due;
-    if(live(i,due))out.push({date:due,ic:i.ic||"🔁",text:i.label,sub:"Due · every "+plural(i.every,"week"),done:false})});
+  all(S.plan.daily).filter(i=>i.every&&i.cal).forEach(i=>{const last=lastDone(i,"9999"),due=last?later(last,i):nextDue(i,iso(MIN)).due;
+    if(live(i,due))out.push({date:due,ic:i.ic||"🔁",text:i.label,sub:"Due · every "+plural(i.every,UNIT[unitOf(i)]),done:false})});
   S.plan.cats.forEach(c=>c.goals.forEach(g=>{if(g.cal&&g.to){const fin=goalP(g)>=1;out.push({date:g.to,ic:g.ic||"🎯",text:g.name,sub:(fin?"Done":"Goal end date"),done:fin})}}));
   /* Weekly and monthly tasks repeat, so they share one line in the list below the calendar. */
   for(const key of ["weekly","monthly","biweekly"])for(const i of all(S.plan[key])){if(!i.cal)continue;
@@ -1030,7 +1048,7 @@ function stepPicker(f,self){
   const list=taskList().filter((t,x,all)=>!taken.includes(t.i.id)&&all.findIndex(o=>o.kind===t.kind&&o.i.label===t.i.label)===x);
   const fold=(id,title,l)=>{const n=l.filter(t=>f.picks.includes(t.i.id)).length;
     return l.length?`<details class="picks" data-n="${id}" ${open[id]?"open":""}><summary><span>${title}</span><span class="count">${n?n+" chosen":""}</span></summary><div class="pick">${l.map(t=>`<button type="button" data-pickstep="${esc(t.i.id)}" aria-pressed="${f.picks.includes(t.i.id)}">${esc(t.i.label)}</button>`).join("")}</div></details>`:""};
-  return `<div class="hint">Steps (optional)</div>${fold("pick-daily","Pick from your daily tasks",list.filter(t=>t.kind==="daily"))}${fold("pick-other","Pick weekly or monthly tasks",list.filter(t=>t.kind!=="daily"))}
+  return `<div class="hint">Steps (optional)</div>${fold("pick-daily","Pick from your daily tasks",list.filter(t=>t.kind==="daily"&&!t.i.every))}${fold("pick-other","Pick other tasks (weekly, monthly, every few…)",list.filter(t=>t.kind!=="daily"||t.i.every))}
   <div class="addline flat"><input class="field" id="gf-stepname" data-gfield="stepname" maxlength="100" value="${esc(f.stepname||"")}" placeholder="Or type your own step" aria-label="Your own step"><button type="button" class="smallbtn" data-act="stepadd">Add</button></div>
   ${f.typed.length?`<div class="pick">${f.typed.map((t,x)=>`<button type="button" data-stepdel="${x}" aria-pressed="true" aria-label="Remove ${esc(t)}">${esc(t)} ✕</button>`).join("")}</div>`:""}`;
 }
@@ -1055,7 +1073,8 @@ function goalCard(){
   const put=others.length?`<label class="hint" for="gf-put">Make it a step of<select class="field" id="gf-put" data-gfield="put"><option value="">Nothing, keep it on its own</option>${others.map(x=>`<option value="${esc(x.id)}" ${x.id===f.put?"selected":""}>${esc(actionName(x))}</option>`).join("")}</select></label>`:"";
   const ask=own?`<div class="hint">Already one of your habits?</div><div class="pick">${[["yes","Yes, pick it",f.habit===true],["no","No, it's new",f.habit===false]].map(([v,l,on])=>`<button type="button" data-habit="${v}" aria-pressed="${on}">${l}</button>`).join("")}</div>`:"";
   if(own&&f.habit===null&&!top)return `<div class="pad notebox" id="goalform"><strong>New ${f.under?"step":word}</strong>${where}${ask}<button class="btn" data-act="gcancel">Cancel</button></div>`;
-  const groups=own&&f.habit?[["daily","Daily"],["weekly","Weekly"],["biweekly","Twice a month"],["monthly","Monthly"]].map(([kind,l])=>{const list=taskList().filter((t,x,all)=>t.kind===kind&&all.findIndex(o=>o.kind===kind&&o.i.label===t.i.label)===x||t.kind===kind&&t.i.id===f.item);
+  const groupOf=t=>t.i.every?"every":t.kind;
+  const groups=own&&f.habit?[["daily","Daily"],["weekly","Weekly"],["biweekly","Twice a month"],["monthly","Monthly"],["every","Every few…"]].map(([kind,l])=>{const list=taskList().filter((t,x,all)=>groupOf(t)===kind&&all.findIndex(o=>groupOf(o)===kind&&o.i.label===t.i.label)===x||groupOf(t)===kind&&t.i.id===f.item);
       return list.length?`<optgroup label="${l}">${list.map(t=>`<option value="${esc(t.i.id)}" ${t.i.id===f.item?"selected":""}>${esc(t.i.label)}</option>`).join("")}</optgroup>`:""}).join(""):"";
   const habit=own&&f.habit?`<label class="hint" for="gf-item">Which habit?<select class="field" id="gf-item" data-gfield="item"><option value="">Choose one</option>${groups}</select></label>`:"";
   const daily=own&&f.habit&&taskList().find(t=>t.i.id===f.item&&!t.i.every)?.kind==="daily";
@@ -1065,7 +1084,8 @@ function goalCard(){
   let maker="";
   if(own&&f.habit===false){
     maker=`<div class="hint">Make it a habit?</div>`+choose("data-make",[["yes","Yes"],["no","No"]],f.make?"yes":"no");
-    if(f.make)maker+=`<div class="hint">How often</div>`+choose("data-gfreq",[["day","Every day"],["week","Once a week"],["two","Twice a month"],["month","Once a month"]],f.freq)
+    if(f.make)maker+=`<div class="hint">How often</div>`+choose("data-gfreq",[["day","Every day"],["week","Once a week"],["two","Twice a month"],["month","Once a month"],["every","Every few…"]],f.freq)
+      +(f.freq==="every"?inp("n","Every how many","number","e.g. 3")+unitPick("data-gunit",f.eunit):"")
       +amounts()
       +(f.freq==="month"?inp("due","Day of the month (optional)","number","e.g. 27"):f.freq==="two"?inp("due","First date (optional)","number","e.g. 15")+inp("due2","Second date (optional)","number","e.g. 27"):"")
       +`<label class="hint" for="gf-area">Category<select class="field" id="gf-area" data-gfield="area">${S.plan.areas.map(x=>`<option value="${esc(x.id)}" ${x.id===f.area?"selected":""}>${esc(x.name)}</option>`).join("")}<option value="new" ${f.area==="new"?"selected":""}>+ New category…</option></select></label>`
@@ -1143,7 +1163,7 @@ function openGoalForm(kind,id,parent,under=""){
   if(id&&kind==="action")under=findGoal(parent).actions.find(a=>a.steps?.some(s=>s.id===id))?.id||"";
   if(under)open["steps-"+under]=true;
   if(id)x=kind==="cat"?S.plan.cats.find(c=>c.id===id):kind==="goal"?findGoal(id):findAction(parent,id);
-  goalForm={kind,id,parent,under,put:under,picks:[],typed:[],stepname:"",cal:!!x.cal,name:x.slot?get(x.slot)||"":x.name||"",fallback:x.name||"",why:x.why||"",ic:x.ic||"",from:x.from||"",to:x.to||"",target:x.target||"",per:x.per||"",unit:x.unit||"",hadPer:!!x.per,make:false,freq:"month",due:"",due2:"",area:S.plan.areas[0]?.id||"new",newcat:"",slot:x.slot||"",item:x.item||"",aim:x.aim||(x.target?"own":"5"),habit:id?!!x.item:null};
+  goalForm={kind,id,parent,under,put:under,picks:[],typed:[],stepname:"",n:"3",eunit:"w",cal:!!x.cal,name:x.slot?get(x.slot)||"":x.name||"",fallback:x.name||"",why:x.why||"",ic:x.ic||"",from:x.from||"",to:x.to||"",target:x.target||"",per:x.per||"",unit:x.unit||"",hadPer:!!x.per,make:false,freq:"month",due:"",due2:"",area:S.plan.areas[0]?.id||"new",newcat:"",slot:x.slot||"",item:x.item||"",aim:x.aim||(x.target?"own":"5"),habit:id?!!x.item:null};
 }
 const goalList=f=>f.kind==="cat"?S.plan.cats:f.kind==="goal"?S.plan.cats.find(c=>c.id===f.parent).goals:f.under?findAction(f.parent,f.under).steps:findGoal(f.parent).actions;
 /* When the first step is added, whatever the item was counting moves into a step of its own, so no ticks are lost. */
@@ -1154,14 +1174,14 @@ function adopt(a){
   a.steps=[x];a.item="";a.target=0;a.per=0;a.unit="";a.aim="";
 }
 function makeHabit(f,name,ic,dated){
-  const kind={day:"daily",week:"weekly",two:"biweekly",month:"monthly"}[f.freq],[due=0,due2=0]=[...new Set(dated)].sort((a,b)=>a-b);
+  const kind={day:"daily",week:"weekly",two:"biweekly",month:"monthly",every:"daily"}[f.freq],[due=0,due2=0]=[...new Set(dated)].sort((a,b)=>a-b);
   let areaId=f.area;
   if(areaId==="new"){const t=f.newcat.trim().slice(0,30),has=S.plan.areas.find(x=>x.name.toLowerCase()===t.toLowerCase());
     if(has)areaId=has.id;else{const made={id:uid(),name:t,ic:""};S.plan.areas.push(made);areaId=made.id}}
   const area=S.plan.areas.find(x=>x.id===areaId),title=kind==="weekly"?area?.name||"Others":"";
   let g=title?S.plan.weekly.find(y=>y.title===title):S.plan[kind][0];
   if(!g){g={id:uid(),title:title||(kind==="daily"?"Morning":kind==="biweekly"?"Every 2 weeks":"Once this month"),ic:"",items:[]};S.plan[kind].push(g)}
-  const i={id:uid(),warn:0,due,due2,from:"",till:"",prev:[],area:areaId,ic,label:name.slice(0,100),note:"",goal:0,limit:false,days:[],rotate:[],on:"",alt:"",pick:false,times:[]};
+  const i={id:uid(),warn:0,due,due2,from:"",till:"",prev:[],area:areaId,ic,label:name.slice(0,100),note:"",goal:0,limit:false,days:[],rotate:[],on:"",alt:"",pick:false,times:[],every:f.freq==="every"?Math.floor(+f.n)||0:0,eunit:f.eunit||"w"};
   g.items.push(i);return i.id;
 }
 function saveGoal(){
@@ -1170,6 +1190,7 @@ function saveGoal(){
   if(own&&f.habit&&!task){message="Pick the habit from the list.";return false}
   const make=own&&f.habit===false&&f.make,per=Math.max(0,+f.per||0);
   if((make||own&&f.habit&&f.hadPer)&&per&&!(+f.target>=1)){message="Type the target total, for example 6000.";return false}
+  if(make&&f.freq==="every"&&!(Math.floor(+f.n)>=1&&Math.floor(+f.n)<=99)){message="Type a number from 1 to 99.";return false}
   if(make&&!f.name.trim()){message="Type a name first.";return false}
   if(make&&f.area==="new"&&!f.newcat.trim()){message="Type the new category name.";return false}
   const dated=make&&(f.freq==="month"||f.freq==="two")?(f.freq==="two"?[f.due,f.due2]:[f.due]).filter(v=>String(v).trim()).map(Number):[];
@@ -1379,7 +1400,7 @@ edit(){
 
 /* Settings: every task, under its category, whatever how often it repeats. */
 const KINDS=["daily","weekly","biweekly","monthly"];
-const FREQ=[["day","Every day","daily"],["alt","Every other day","daily"],["days","Certain days","daily"],["week","Once a week","weekly"],["few","Few times a week","weekly"],["two","Twice a month","biweekly"],["month","Once a month","monthly"],["every","Every few weeks","daily"],["once","One date only","daily"]];
+const FREQ=[["day","Every day","daily"],["alt","Every other day","daily"],["days","Certain days","daily"],["week","Once a week","weekly"],["few","Few times a week","weekly"],["two","Twice a month","biweekly"],["month","Once a month","monthly"],["every","Every few…","daily"],["once","One date only","daily"]];
 const kindOf=f=>FREQ.find(x=>x[0]===f)[2];
 const freqOf=(i,kind)=>kind==="weekly"?(i.goal>1&&!i.limit?"few":"week"):kind==="biweekly"?"two":kind==="monthly"?"month":i.every?"every":i.on?"once":i.alt?"alt":i.pick?"days":"day";
 const findTask=id=>{for(const kind of KINDS)for(const g of S.plan[kind]){const i=g.items.find(x=>x.id===id);if(i)return {i,g,kind}}};
@@ -1387,6 +1408,22 @@ const findTask=id=>{for(const kind of KINDS)for(const g of S.plan[kind]){const i
 const areaItems=id=>KINDS.flatMap(kind=>S.plan[kind].flatMap(g=>g.items.filter(i=>(i.area||"")===id&&(!i.till||i.once)).map(i=>({i,g,kind}))));
 const tile=(key,pic,name,count)=>`<button data-tile="${esc(key)}"><b aria-hidden="true">${esc(pic)}</b>${esc(name)}<em>${count}</em></button>`;
 const back='<div class="pills" style="padding-bottom:0"><button data-tile="">‹ All categories</button></div>';
+const unitPick=(attr,now_)=>`<div class="pick">${Object.entries(UNIT).map(([v,w])=>`<button type="button" ${attr}="${v}" aria-pressed="${(now_||"w")===v}">${w}s</button>`).join("")}</div>`;
+/* The goal whose own action item counts a task, and whether the task is only a step somewhere. */
+const goalList_=()=>S.plan.cats.flatMap(c=>c.goals.map(g=>({g,c})));
+const goalOf=id=>goalList_().map(x=>x.g).find(g=>g.actions.some(a=>a.item===id&&!hasSteps(a)));
+const stepOf=id=>id&&!goalOf(id)&&goalList_().some(x=>flat(x.g.actions).some(a=>a.item===id));
+function goalSelect(id,attr,value){
+  const l=goalList_();
+  return l.length?`<label class="hint" for="${id}">Counts towards goal (optional)<select class="field" id="${id}" ${attr}><option value="">None</option>${l.map(({g,c})=>`<option value="${esc(g.id)}" ${g.id===value?"selected":""}>${esc(c.name+" › "+g.name)}</option>`).join("")}</select></label>`:"";
+}
+/* Put the task's action item under the chosen goal, moving or removing the one it had. */
+function setGoal(item,label,ic,aim,goalId){
+  const had=goalOf(item);if((had?.id||"")===(goalId||""))return;
+  const to=goalId?findGoal(goalId):null;let a=null;
+  if(had)a=had.actions.splice(had.actions.findIndex(x=>x.item===item&&!hasSteps(x)),1)[0];
+  if(to){to.actions.push(a||{id:uid(),name:label,ic,from:"",to:"",target:0,per:0,unit:"",aim,item,slot:"",steps:[],cal:false});open["goal-"+to.id]=true}
+}
 const plural=(n,w)=>n+" "+w+(n===1?"":"s");
 /* Search every task by name, across categories. Only the results are redrawn while typing, so the keyboard stays. */
 let findText="";
@@ -1415,9 +1452,10 @@ function browseTasks(){
   }
   const items=areaItems(a.id);
   const sub=({i,g,kind})=>{const f=freqOf(i,kind);
-    return [i.once?(kind==="weekly"?"Only week of "+dm(i.from):"Only "+fmt(parse(i.from),{month:"long"})):"",kind==="daily"?g.title:"",f==="day"?"":f==="once"?"Only on "+short(parse(i.on)):f==="days"?i.days.map(d=>DAY[d]).join(", "):f==="few"?i.goal+" times a week":f==="alt"?"Every other day":f==="every"?"Every "+plural(i.every,"week"):"",i.times?.length?i.times.length+" buttons":i.limit?"Limit "+i.goal:i.goal&&f!=="few"?"Target "+i.goal:""].filter(Boolean).join(" · ")};
-  const lists=[["daily","Daily"],["weekly","Weekly"],["biweekly","Twice a month"],["monthly","Monthly"]].map(([kind,title])=>{
-    const l=items.filter(o=>o.kind===kind);
+    return [i.once?(kind==="weekly"?"Only week of "+dm(i.from):"Only "+fmt(parse(i.from),{month:"long"})):"",kind==="daily"?g.title:"",f==="day"?"":f==="once"?"Only on "+short(parse(i.on)):f==="days"?i.days.map(d=>DAY[d]).join(", "):f==="few"?i.goal+" times a week":f==="alt"?"Every other day":f==="every"?"Every "+plural(i.every,UNIT[unitOf(i)]):"",i.times?.length?i.times.length+" buttons":i.limit?"Limit "+i.goal:i.goal&&f!=="few"?"Target "+i.goal:""].filter(Boolean).join(" · ")};
+  const groupOf=o=>o.i.every?"every":o.kind;
+  const lists=[["daily","Daily"],["weekly","Weekly"],["biweekly","Twice a month"],["monthly","Monthly"],["every","Every few…"]].map(([kind,title])=>{
+    const l=items.filter(o=>groupOf(o)===kind);
     const id=`set-${a.id||"none"}-${kind}`;
     return l.length?`<details data-n="${esc(id)}" ${open[id]?"open":""}><summary><span>${title}</span><span class="count">${plural(l.length,"item")}</span></summary>${l.map(o=>`<button class="row" data-task="${esc(o.i.id)}"><span class="lbl">${ico(o.i)}${esc(o.i.label)}${sub(o)?`<em>${esc(sub(o))}</em>`:""}</span><span class="hint">Edit</span></button>`).join("")}</details>`:""}).join("");
   const foot=!a.id?"":groupForm?areaForm():`<div class="pills"><button data-act="gredit">✎ Name and icon</button>${items.length?"":`<button data-act="grdel">${confirmKey==="grdel"?"Tap again to delete":"Delete category"}</button>`}</div>`;
@@ -1435,7 +1473,7 @@ function saveGroup(){
 function openTask(id){
   const o=id?findTask(id):null,i=o?o.i:{days:[],times:[],goal:0},freq=o?freqOf(i,o.kind):"day";
   const area=o?i.area||"":S.plan.areas.some(a=>a.id===setOpen)?setOpen:S.plan.areas[0]?.id||"new";
-  taskForm={id,name:i.label||"",note:i.note||"",freq,tick:i.times?.length?"named":i.limit?"limit":i.goal?"target":"simple",every:i.every||"3",cal:!!i.cal,checks:(i.check||[]).filter(c=>!c.cycle).map(c=>c.text).join(", "),num:i.goal||"",warn:i.warn||"",times:(i.times||[]).join(", "),days:[...(i.days||[])],start:i.alt||iso(clamp(now())),date:i.on||iso(clamp(now())),due:i.due||"",due2:i.due2||"",apply:"from",month:clamp(now()).getMonth()+1,area,was:area,slot:o&&o.kind==="daily"?o.g.id:S.plan.daily[0]?.id||"",newcat:"",ic:i.ic||""};
+  taskForm={id,name:i.label||"",note:i.note||"",freq,tick:i.times?.length?"named":i.limit?"limit":i.goal?"target":"simple",every:i.every||"3",eunit:i.eunit||"w",goal:goalOf(i.id)?.id||"",cal:!!i.cal,checks:(i.check||[]).filter(c=>!c.cycle).map(c=>c.text).join(", "),num:i.goal||"",warn:i.warn||"",times:(i.times||[]).join(", "),days:[...(i.days||[])],start:i.alt||iso(clamp(now())),date:i.on||iso(clamp(now())),due:i.due||"",due2:i.due2||"",apply:"from",month:clamp(now()).getMonth()+1,area,was:area,slot:o&&o.kind==="daily"?o.g.id:S.plan.daily[0]?.id||"",newcat:"",ic:i.ic||""};
 }
 function taskCard(){
   const f=taskForm,kind=kindOf(f.freq);
@@ -1451,11 +1489,12 @@ function taskCard(){
   if(f.freq==="alt")h+=inp("start","Starting from","date");
   if(f.freq==="month")h+=inp("due","Day of the month (optional)","number","e.g. 29. Leave blank for any day");
   if(f.freq==="once")h+=inp("date","Date","date");
-  if(f.freq==="every")h+=inp("every","Every how many weeks","number","e.g. 3")+'<p class="hint">Counted from the last time you ticked it. It stays on Daily, is highlighted in the week before it is due, and turns red if you miss it.</p>'+calAsk("data-tcal",f.cal,"Shows on the next due date.");
+  if(f.freq==="every")h+=inp("every","Every how many","number","e.g. 3")+unitPick("data-eunit",f.eunit)+'<p class="hint">Counted from the last time you ticked it. It is highlighted when due soon and turns red if you miss it.</p>'+calAsk("data-tcal",f.cal,"Shows on the next due date.");
   if(f.freq==="two")h+=inp("due","First date (optional)","number","e.g. 15")+inp("due2","Second date (optional)","number","e.g. 27");
   if(changesHow(f))h+=`<div class="hint">When should this change start?</div><div class="pick">${[["from","From a month I choose"],["all","The whole year"]].map(([v,l])=>chip("data-apply",v,l,f.apply===v)).join("")}</div>`
     +(f.apply==="from"?`<label class="hint" for="tk-month">Start from<select class="field" id="tk-month" data-tk="month">${Array.from({length:12},(_,x)=>`<option value="${x+1}" ${+f.month===x+1?"selected":""}>${fmt(D(YEAR,x+1,1),{month:"long"})}</option>`).join("")}</select></label><p class="hint">Earlier months stay as you did them. Starting from January is the same as the whole year.</p>`:`<p class="hint">Earlier ticks are counted the new way, so some past scores may go down.</p>`);
   if(f.freq==="days"||kind==="weekly")h+=`<div class="hint">${f.freq==="days"?"Which days":"Days to show on Daily (optional)"}</div><div class="pick">${[1,2,3,4,5,6,0].map(d=>chip("data-wd",d,DAY[d],f.days.includes(d))).join("")}</div>`;
+  if(f.freq!=="once"&&!(f.tick==="limit"&&f.freq!=="every"&&f.freq!=="few"))h+=stepOf(f.id)?'<p class="hint">It already counts towards a goal as a step.</p>':goalSelect("tk-goal",'data-tk="goal"',f.goal);
   if(kind!=="daily"||f.freq==="once")h+=calAsk("data-tcal",f.cal,f.freq==="once"?"Shows on its date.":kind==="weekly"?"Shows on the days chosen above.":"Shows on the day of the month above.");
   if(f.freq==="few")h+=inp("num","How many times a week","number","e.g. 3");
   else if(f.freq!=="every"){
@@ -1506,7 +1545,7 @@ function saveTask(){
   if(f.freq==="few"&&n<2)return fail("Type how many times a week, 2 or more.");
   if((tick==="target"||tick==="limit")&&n<1)return fail("Type the number for the "+tick+".");
   const every=f.freq==="every"?Math.floor(+f.every)||0:0;
-  if(f.freq==="every"&&(every<1||every>26))return fail("Type how many weeks, from 1 to 26.");
+  if(f.freq==="every"&&(every<1||every>99))return fail("Type a number from 1 to 99.");
   const warn=tick==="limit"?Math.floor(+f.warn)||0:0;
   if(warn>n)return fail("The cautious number cannot be more than the limit.");
   if(tick==="named"&&!times.length)return fail("Type at least one button name.");
@@ -1526,7 +1565,7 @@ function saveTask(){
   const had=x.check||[];
   x.check=[...String(f.checks||"").split(",").map(t=>t.trim().slice(0,80)).filter(Boolean).slice(0,20).map(t=>had.find(c=>!c.cycle&&c.text===t)||{id:uid(),text:t,cycle:""}),...had.filter(c=>c.cycle)];
   Object.assign(x,{label:name,ic:f.ic.trim().slice(0,12),note:f.note.trim(),goal:tick==="target"||tick==="limit"?n:0,limit:tick==="limit",warn,times:tick==="named"?times:[],
-    days:f.freq==="days"||kind==="weekly"?[...f.days]:[],pick:f.freq==="days",every,cal:(kind!=="daily"||f.freq==="every"||f.freq==="once")&&!!f.cal,alt:f.freq==="alt"?f.start:"",on:f.freq==="once"?f.date:"",due,due2});
+    days:f.freq==="days"||kind==="weekly"?[...f.days]:[],pick:f.freq==="days",every,eunit:f.eunit||"w",cal:(kind!=="daily"||f.freq==="every"||f.freq==="once")&&!!f.cal,alt:f.freq==="alt"?f.start:"",on:f.freq==="once"?f.date:"",due,due2});
   let areaId=f.area;
   if(areaId==="new"){const t=f.newcat.trim().slice(0,30),has=S.plan.areas.find(x=>x.name.toLowerCase()===t.toLowerCase());
     if(has)areaId=has.id;else{const made={id:uid(),name:t,ic:""};S.plan.areas.push(made);areaId=made.id}}
@@ -1547,7 +1586,8 @@ function saveTask(){
     if(changed&&f.apply==="all"||changed&&start<=(before.from||iso(MIN)))recount(before,old.kind,x,kind);
     if(!old||old.g!==g){if(old)old.g.items.splice(old.g.items.indexOf(x),1);g.items.push(x)}
   }
-  setOpen=areaId||"none";open[`set-${setOpen}-${kind}`]=true;
+  if(!x.limit&&f.freq!=="once"&&!stepOf(x.id))setGoal(x.id,x.label,x.ic,kind==="daily"&&!x.every?"7":"5",f.goal);
+  setOpen=areaId||"none";open[`set-${setOpen}-${x.every?"every":kind}`]=true;
   taskForm=null;save();return true;
 }
 function goalSettings(){
@@ -1556,21 +1596,29 @@ function goalSettings(){
   const add=addPick?`<div class="hint">What do you want to add?</div><div class="pick">${[["cat","Category"],["goal","Goal"],["action","Action item"]].map(([v,l])=>`<button data-new="${v}">${l}</button>`).join("")}</div>`:`<button class="btn main" data-act="gnew">+ Add new</button>`;
   if(!c)return `<div class="pad">${add}</div><div class="tiles">${S.plan.cats.map(x=>tile(x.id,x.ic||"⭐",x.name,plural(x.goals.length,"goal"))).join("")}</div>`;
   const line=(kind,id,parent,name,sub,cls,x)=>`<button class="row ${cls}" data-gf="${kind}" data-id="${esc(id)}" data-parent="${esc(parent)}"><span class="lbl">${ico(x)}${esc(name)}${sub?`<em>${esc(sub)}</em>`:""}</span><span class="hint">Edit</span></button>`;
+  /* Goals stay folded, and so does an action item with steps, so a long plan stays short. */
+  const fold=(id,x,name,sub,body,cls)=>`<details class="sfold" data-n="${esc(id)}" ${open[id]?"open":""}><summary class="${cls}"><span class="lbl">${ico(x)}${esc(name)}<em>${esc(sub.filter(Boolean).join(" · "))}</em></span></summary>${body}</details>`;
   return back+`<h3 class="drill">${ico(c)}${esc(c.name)}</h3><div class="pad">${add}</div>`
-    +(c.goals.map(g=>line("goal",g.id,c.id,g.name,["Goal",span(g)].filter(Boolean).join(" · "),"",g)+g.actions.map(a=>line("action",a.id,g.id,actionName(a),["Action item",span(a)].filter(Boolean).join(" · "),"sub1",a)+(a.steps||[]).map(x=>line("action",x.id,g.id,actionName(x),"Step","sub2",x)).join("")).join("")).join("")||'<div class="pad hint">Nothing here yet.</div>')
+    +(c.goals.map(g=>fold("sg-"+g.id,g,g.name,[plural(g.actions.length,"action item"),span(g)],
+      g.actions.map(a=>hasSteps(a)
+        ?fold("sa-"+a.id,a,actionName(a),[plural(a.steps.length,"step"),span(a)],a.steps.map(x=>line("action",x.id,g.id,actionName(x),span(x),"sub2",x)).join("")+`<div class="pills"><button data-gf="action" data-id="${esc(a.id)}" data-parent="${esc(g.id)}">✎ Edit this item</button></div>`,"sub1")
+        :line("action",a.id,g.id,actionName(a),span(a),"sub1",a)).join("")
+      +`<div class="pills"><button data-gf="goal" data-id="${esc(g.id)}" data-parent="${esc(c.id)}">✎ Edit goal</button></div>`,"")).join("")||'<div class="pad hint">Nothing here yet.</div>')
     +`<div class="pills"><button data-gf="cat" data-id="${esc(c.id)}" data-parent="">✎ Name and icon</button></div>`;
 }
 
 function addBox(){
   if(!adding)return `<div class="addwrap"><button class="addbtn" data-act="addopen">+ Add task</button></div>`;
-  const radio=(id,once,text)=>`<label><input type="radio" name="when" id="${id}" ${adding.once===once?"checked":""}> ${text}</label>`;
+  const when=adding.every?"every":adding.once?"once":"all",radio=(v,text)=>`<label><input type="radio" name="when" id="add-${v}" ${when===v?"checked":""}> ${text}</label>`;
   return `<div class="card"><h2>New task</h2><div class="pad">
     <label class="hint" for="add-name">Task<input class="field" id="add-name" value="${esc(adding.text)}" enterkeyhint="done"></label>
-    <label class="hint" for="add-section">Section<select class="field" id="add-section">${S.plan.daily.map(g=>`<option value="${esc(g.id)}" ${g.id===adding.group?"selected":""}>${esc(g.title)}</option>`).join("")}</select></label>
-    <label class="hint" for="add-count">How many times a day?<input class="field" id="add-count" type="number" min="1" max="50" inputmode="numeric" placeholder="1" value="${esc(adding.count||"")}"></label>
+    ${adding.every?"":`<label class="hint" for="add-section">Section<select class="field" id="add-section">${S.plan.daily.map(g=>`<option value="${esc(g.id)}" ${g.id===adding.group?"selected":""}>${esc(g.title)}</option>`).join("")}</select></label>
+    <label class="hint" for="add-count">How many times a day?<input class="field" id="add-count" type="number" min="1" max="50" inputmode="numeric" placeholder="1" value="${esc(adding.count||"")}"></label>`}
     <label class="hint" for="add-area">Category<select class="field" id="add-area">${S.plan.areas.map(a=>`<option value="${esc(a.id)}" ${a.id===adding.area?"selected":""}>${esc(a.name)}</option>`).join("")}</select></label>
     <label class="hint" for="add-ic">Icon (optional)<input class="field" id="add-ic" data-iconfor="add" maxlength="12" value="${esc(adding.ic||"")}" placeholder="Type an emoji"></label>
-    <div class="days">${radio("add-all",false,"Every day")}${radio("add-once",true,"Only this date ("+esc(short(day))+")")}</div>
+    <div class="days">${radio("all","Every day")}${radio("every","Every few…")}${radio("once","Only this date ("+esc(short(day))+")")}</div>
+    ${adding.every?`<label class="hint" for="add-n">Every how many<input class="field" id="add-n" type="number" min="1" max="99" inputmode="numeric" value="${esc(adding.n??"3")}"></label>${unitPick("data-aunit",adding.eunit)}`:""}
+    ${adding.once?"":goalSelect("add-goal","",adding.goal)}
     <button class="btn main" data-act="add">Add</button><button class="btn" data-act="addcancel">Cancel</button></div></div>`;
 }
 /* Add a task from the Week or Month tab, for the week or month on screen only, or repeating from it. */
@@ -1606,7 +1654,11 @@ function addTabTask(){
 function addTask(){
   const g=S.plan.daily.find(x=>x.id===adding.group),label=adding.text.trim();
   if(!label){message="Type a task name first.";return}
-  g.items.push({id:uid(),label,area:adding.area??(S.plan.areas[0]?.id||""),ic:(adding.ic||"").trim().slice(0,12),note:adding.once?"Only this date":"",goal:+adding.count>1?Math.min(50,Math.floor(+adding.count)):0,limit:false,days:[],rotate:[],times:[],on:adding.once?iso(day):""});
+  const every=adding.every?Math.floor(+(adding.n??3))||0:0;
+  if(adding.every&&(every<1||every>99)){message="Type a number from 1 to 99.";return}
+  const item={id:uid(),label,every,eunit:adding.eunit||"w",area:adding.area??(S.plan.areas[0]?.id||""),ic:(adding.ic||"").trim().slice(0,12),note:adding.once?"Only this date":"",goal:+adding.count>1?Math.min(50,Math.floor(+adding.count)):0,limit:false,days:[],rotate:[],times:[],on:adding.once?iso(day):""};
+  if(every)Object.assign(item,{goal:0,note:""});
+  g.items.push(item);if(!adding.once&&adding.goal)setGoal(item.id,item.label,item.ic,every?"5":"7",adding.goal);
   open[g.id]=true;adding=null;save();
 }
 /* Arrange on the Week and Month tabs. Week moves the plan's own lists. Month keeps a separate order, so it
@@ -1745,6 +1797,8 @@ document.addEventListener("click",async e=>{
   if(q.stepdel!==undefined&&goalForm){goalForm.typed.splice(+q.stepdel,1);render();return}
   if(q.act==="stepadd"&&goalForm){typedStep();render();document.getElementById("gf-stepname")?.focus();return}
   if(q.gcal&&goalForm){goalForm.cal=q.gcal==="yes";render();return}
+  if(q.aunit&&adding){adding.eunit=q.aunit;render();return}
+  if(q.gunit&&goalForm){goalForm.eunit=q.gunit;render();return}
   if(q.gfreq&&goalForm){goalForm.freq=q.gfreq;render();return}
   if(q.habit&&goalForm){goalForm.habit=q.habit==="yes";render();return}
   if(q.gf){openGoalForm(q.gf,q.id,q.parent,q.under||"");render();document.getElementById("goalform").scrollIntoView({block:"nearest"});return}
@@ -1819,6 +1873,7 @@ document.addEventListener("click",async e=>{
   else if(q.act==="grcancel")groupForm=null;
   else if(q.tcal&&taskForm)taskForm.cal=q.tcal==="yes";
   else if(q.freq&&taskForm)taskForm.freq=q.freq;
+  else if(q.eunit&&taskForm)taskForm.eunit=q.eunit;
   else if(q.apply&&taskForm)taskForm.apply=q.apply;
   else if(q.tick&&taskForm)taskForm.tick=q.tick;
   else if(q.wd!==undefined&&taskForm){const d=+q.wd,x=taskForm.days.indexOf(d);x<0?taskForm.days.push(d):taskForm.days.splice(x,1)}
@@ -1844,7 +1899,7 @@ document.addEventListener("click",async e=>{
   render();
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="add-name"){e.preventDefault();addTask();render()}});
-document.addEventListener("input",e=>{if(noting&&e.target.id==="note-text")noting.text=e.target.value;if(adding&&e.target.id==="add-name")adding.text=e.target.value;if(adding&&e.target.id==="add-count")adding.count=e.target.value;if(dateForm&&e.target.dataset.df)dateForm[e.target.dataset.df]=e.target.value;if(adding&&e.target.name==="when")adding.once=e.target.id==="add-once";const k=e.target.dataset.v;if(k)set(k,e.target.value)});
+document.addEventListener("input",e=>{if(noting&&e.target.id==="note-text")noting.text=e.target.value;if(adding&&e.target.id==="add-name")adding.text=e.target.value;if(adding&&e.target.id==="add-count")adding.count=e.target.value;if(dateForm&&e.target.dataset.df)dateForm[e.target.dataset.df]=e.target.value;if(adding&&e.target.name==="when"){adding.once=e.target.id==="add-once";adding.every=e.target.id==="add-every"}if(adding&&e.target.id==="add-n")adding.n=e.target.value;if(adding&&e.target.id==="add-goal")adding.goal=e.target.value;const k=e.target.dataset.v;if(k)set(k,e.target.value)});
 document.addEventListener("input",e=>{if(e.target.id!=="find")return;findText=e.target.value;
   document.getElementById("found").innerHTML=foundList();document.getElementById("browse").hidden=!!findText.trim()});
 const tabInput=e=>{const f=e.target.dataset.ta;if(tabAdd&&f)tabAdd[f]=e.target.value};
@@ -1874,6 +1929,7 @@ document.addEventListener("change",async e=>{
   if(noting&&e.target.id==="note-date"){const d=e.target.value;
     if(d>=noting.min&&d<=noting.max){noting.date=d;noting.text=get(noteKey(d,noting.id))||""}render()}
   if(dateForm&&e.target.dataset.df)dateForm[e.target.dataset.df]=e.target.value;
+  if(adding&&e.target.name==="when"){render();return}
   if(adding&&e.target.id==="add-section")adding.group=e.target.value;
   if(adding&&e.target.id==="add-area")adding.area=e.target.value;
   if(taskForm&&e.target.dataset.tk==="area"){taskForm.area=e.target.value;render()}
