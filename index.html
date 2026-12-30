@@ -126,24 +126,26 @@ h3.group:has(+.sticky){margin:18px 4px 12px}
 .batt .cell i{flex:1;border-radius:3px}.batt .cell i.on{background:#97c459}
 .batt .cell i.fill{flex:none;background:#97c459}
 .batt .nub{width:4px;height:10px;background:var(--mute);border-radius:0 3px 3px 0}
-.prog{margin:0 10px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
 .findhead{display:flex;align-items:center;gap:10px}.findhead span{white-space:nowrap}.findhead .field{flex:1;min-width:0;padding:6px 10px;border-radius:999px;font-weight:400}
 .amt{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:6px 14px 8px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}.amt .field{width:110px;padding:6px 8px}
-.prog .big{display:flex;align-items:baseline;gap:8px}.prog .big b{font-size:28px;color:var(--accent)}.prog .big span{font-size:13px;color:var(--mute)}
-.prog .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 0}.prog .bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
-.prog p{margin:6px 0 0;font-size:12px;color:var(--mute)}
 .hb{display:block;width:100%;text-align:left;padding:8px 14px}
 .hb>span{display:flex;justify-content:space-between;gap:8px;font-size:14px}.hb>span em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
 .hb>u{display:block;height:8px;margin-top:4px;border-radius:4px;background:var(--line);overflow:hidden}.hb>u i{display:block;height:100%;background:var(--c)}
 .hb[aria-expanded="true"]{background:var(--soft)}
 .hbc{border:1px solid var(--line);border-radius:12px;overflow:hidden}.hbc:last-of-type{margin-bottom:10px}
 .habits{padding-top:2px}
-.hchips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 4px}.hchips button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:13px}
-.hchips button small{color:var(--mute)}.hchips .dot{width:8px;height:8px;border-radius:50%}.hchips button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);font-weight:700}
-.hchips.sub{margin:6px 10px 0;padding:8px;border-radius:12px;background:var(--bg)}
+.donehead{padding:10px 14px 2px;font-size:12px;color:var(--mute)}.donerow{display:flex;align-items:center}.donerow .row{flex:1;min-width:0;background:none}
+.doneon{position:relative;flex:none;margin-right:14px;padding:6px 10px;border-radius:999px;background:var(--soft);font-size:12px}.doneon input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.memoadd{display:flex;justify-content:flex-end;margin:0 0 8px}
+.memos{padding:2px 0}.memo{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:42px}.memo+.memo{border-top:1px solid var(--line)}
+.memo .mic,.memo .mtick{flex:none;width:24px;text-align:center}.mtick i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);font-style:normal;font-size:13px;color:transparent}
+.mtick[aria-pressed="true"] i{background:var(--done);border-color:var(--done);color:var(--card)}.mtext{flex:1;min-width:0;text-align:left;padding:9px 0;font-size:14px;overflow-wrap:anywhere}
+.memo.m-rem{background:var(--soft)}.memo.done .mtext{color:var(--mute);text-decoration:line-through}
+.hsel{padding:10px 14px 6px}.hsel select{width:100%;margin:0}
+.card .insights{margin:4px 0 0!important;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}.insights summary{padding:12px 14px;font-size:13px;color:var(--mute)}
 .hbx{padding:4px 14px 10px}.hbx h4{margin:8px 0 6px;font-size:13px}.hbx p{margin:6px 0 0;font-size:12px;color:var(--mute)}
-.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12px}.heat span{padding:4px 0;border-radius:5px}
-.heat .full{background:var(--done);color:var(--card);font-weight:700}.heat .part{background:color-mix(in srgb,var(--done) 40%,var(--card))}.heat .miss{background:var(--line);color:var(--mute)}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;justify-items:center;text-align:center;font-size:12px}.heat span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid transparent}
+.heat .full{background:var(--done);color:var(--card);font-weight:700}.heat .part{border-color:var(--done)}.heat .miss{color:var(--mute);opacity:.55}
 .cols{display:flex;gap:4px;align-items:flex-end}.cols div{flex:1;min-width:0;text-align:center;font-size:10px;color:var(--mute)}.cols i{display:block;border-radius:4px;background:color-mix(in srgb,var(--done) 45%,var(--card));margin:2px 0}
 .cols .top i{background:var(--done)}.cols .low i{background:var(--bad)}
 .trk{padding:8px 14px 10px;border-top:1px solid var(--line)}
@@ -160,7 +162,7 @@ h3.group:has(+.sticky){margin:18px 4px 12px}
 .sum{padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
 .sum em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
 .city{padding:8px}.city g[data-peak]{cursor:pointer}.city p{text-align:center}
-details.cat{background:color-mix(in srgb,var(--c) 24%,var(--card));border-color:var(--c)}
+details.cat{background:var(--card);border-color:var(--c)}
 details.cat>summary{background:var(--c);color:#1c1848}details.cat>summary .count{color:#1c1848}
 .sky .key{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:12px;padding:8px 4px 2px}.sky [data-star]{cursor:pointer}.sky #starinfo{opacity:1;font-weight:600;min-height:20px;text-align:center}
 .rings{display:flex;align-items:center;gap:12px;padding:4px 14px 12px}
@@ -186,13 +188,19 @@ details details{margin:0 10px 8px}
 .goal summary{align-items:center;justify-content:flex-start;padding:10px 12px;font-size:14px}
 .goal summary .lbl{flex:1}
 .goal .ring.mini{margin:0}
-.goal>summary{font-size:19px;font-weight:700;line-height:1.25;padding:14px 12px}
-.goal>summary .ring.mini{width:42px;height:42px;margin:0}.goal>summary .ring.mini b{width:28px;height:28px}
-.goal>summary em{font-weight:400}
-.goal .item .row{font-size:14px;padding-left:22px}
-.goal .steps{margin:0 10px 10px 22px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.goal .steps>summary{font-size:13px;font-weight:700;color:var(--accent);padding:8px 12px;justify-content:flex-start;gap:6px}
-.goal .steps>summary::before{content:"▸"}.goal .steps[open]>summary::before{content:"▾"}.goal .steps .item .row{padding-left:8px}.share{align-self:center;font-size:13px;font-weight:700;color:var(--mute)}.goal .prog{margin-left:22px}
+.goal>summary{font-size:15px;font-weight:600;line-height:1.3;padding:12px 14px}
+.goal>summary .ring.mini{width:26px;height:26px;margin:0}.goal>summary .ring.mini b{width:19px;height:19px}
+.goal>summary em{font-weight:400}.goal>summary .count{font-weight:400;font-size:12px;color:var(--mute)}
+.act{border-top:1px solid var(--line)}.act .top{display:flex;align-items:center;gap:10px;padding:0 14px}
+.act .tk{flex:none;padding:8px 0}.act .tk .box{width:20px;height:20px;border-radius:6px;font-size:12px}
+.act .name{flex:1;min-width:0;min-height:44px;padding:10px 0;text-align:left;font-size:14px}
+.act .line1{display:flex;align-items:baseline;gap:8px}.act .nm{flex:1;min-width:0}
+.act .pc{font-size:12px;color:var(--mute)}
+.act .hair{display:block;height:3px;margin-top:6px;border-radius:2px;background:var(--line);overflow:hidden}.act .hair i{display:block;height:100%;background:var(--accent)}
+.act.done>.top .nm{text-decoration:line-through;color:var(--mute)}
+.act .more{display:flex;align-items:center;gap:8px;padding:0 6px 6px 14px;font-size:12px;color:var(--mute)}.act .more>span:first-child{flex:1;min-width:0}
+.picks{border:1px solid var(--line);border-radius:12px;margin:0!important}.picks summary{font-size:14px;padding:10px 12px}.picks .pick{padding:0 10px 10px}.addline.flat{padding:0;border:0}
+.steps{margin-left:18px}.steps .pills{border-top:1px solid var(--line)}
 .tag{display:inline-block;margin-right:6px;padding:0 8px;border-radius:999px;background:var(--soft);font-size:11px;font-weight:700;color:var(--accent);white-space:nowrap}
 .tag.late{background:var(--badbg);color:var(--bad)}.tag.soon{background:var(--marksoft);color:var(--mark)}.tag.done{background:var(--donebg);color:var(--done)}
 .why{padding:0 14px 10px;font-size:13px;color:var(--mute);font-style:italic}
@@ -250,7 +258,7 @@ const uid=()=>"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 
 /* The big categories on Today, in the order shown. */
-const CATS={health:"Health & mood",daily:"Daily routine",weekly:"Weekly items",monthly:"Monthly items"};
+const CATS={health:"Health & mood",daily:"Daily routine",weekly:"Weekly items",monthly:"Monthly items",every:"Every few weeks"};
 const catOrder=v=>[...new Set([...(Array.isArray(v)?v:[]),...Object.keys(CATS)])].filter(k=>Object.hasOwn(CATS,k));
 /* Goals: category > goal > action item. Older flat goals are moved across once, keeping their ids so ticks stay. */
 const CAT_START=[["wellness","Wellness","🧘"],["career","Career","💼"],["financial","Financial","💰"],["relationships","Relationships","❤️"],["fun","Fun and adventure","✈️"]];
@@ -269,7 +277,7 @@ function migrate(old){
 }
 function cleanCats(v){
   const s=(x,n=200)=>String(x??"").slice(0,n),arr=x=>Array.isArray(x)?x:[],date=x=>/^\d{4}-\d\d-\d\d$/.test(x)?x:"";
-  return arr(v).map(c=>({id:s(c.id)||uid(),name:s(c.name,30),ic:s(c.ic,12),goals:arr(c.goals).map(g=>({id:s(g.id)||uid(),ic:s(g.ic,12),name:s(g.name,80),why:s(g.why),from:date(g.from),to:date(g.to),
+  return arr(v).map(c=>({id:s(c.id)||uid(),name:s(c.name,30),ic:s(c.ic,12),goals:arr(c.goals).map(g=>({id:s(g.id)||uid(),cal:!!g.cal,ic:s(g.ic,12),name:s(g.name,80),why:s(g.why),from:date(g.from),to:date(g.to),
     actions:arr(g.actions).map(function one(a,n,l,inner){return {cal:!!a.cal,steps:inner===true?[]:arr(a.steps).map((x,k,m)=>one(x,k,m,true)),id:s(a.id)||uid(),ic:s(a.ic,12),name:s(a.name,100),from:date(a.from),to:date(a.to),target:Math.max(0,Math.min(100000000,Math.floor(+a.target)||0)),per:Math.max(0,Math.min(100000000,+a.per||0)),unit:s(a.unit,8),aim:["7","5","3","own"].includes(a.aim)?a.aim:"",item:s(a.item),slot:s(a.slot)}})}))}));
 }
 
@@ -326,8 +334,9 @@ function clean(p){
     events:arr(p.events).map(e=>({id:s(e.id)||uid(),date:s(e.date,10),text:s(e.text),sec:s(e.sec)||"other",ic:s(e.ic,12),where:["both","kl","sel"].includes(e.where)?e.where:""})).filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date)),
     dateSecs:dateSecs(arr(p.dateSecs).map(x=>({id:s(x.id),title:s(x.title,40)}))),
     trackers:trackers(p.trackers),
-    order:catOrder(p.order),
-    lists:arr(p.lists).map(l=>({id:s(l.id)||uid(),name:s(l.name,30),date:/^\d{4}-\d\d-\d\d$/.test(l.date)?l.date:"",link:s(l.link,50),items:arr(l.items).map(x=>({id:s(x.id)||uid(),text:s(x.text,80),done:!!x.done})).filter(x=>x.text)})),
+    order:catOrder(p.order),everyOrder:arr(p.everyOrder).map(v=>s(v)).filter(Boolean),
+    memos:arr(p.memos).map(m=>({id:s(m.id)||uid(),kind:["note","rem","todo"].includes(m.kind)?m.kind:"note",date:/^\d{4}-\d\d-\d\d$/.test(m.date)?m.date:"",text:s(m.text,200),cal:!!m.cal,done:!!m.done,on:m.done&&/^\d{4}-\d\d-\d\d$/.test(m.on)?m.on:""})).filter(m=>m.text&&m.date),
+    lists:arr(p.lists).map(l=>({id:s(l.id)||uid(),name:s(l.name,30),date:/^\d{4}-\d\d-\d\d$/.test(l.date)?l.date:"",link:s(l.link,50),cal:l.cal===undefined?/^\d{4}-\d\d-\d\d$/.test(l.date):!!l.cal,items:arr(l.items).map(x=>({id:s(x.id)||uid(),text:s(x.text,80),done:!!x.done,on:x.done&&/^\d{4}-\d\d-\d\d$/.test(x.on)?x.on:""})).filter(x=>x.text)})),
     monthSort:{cats:arr(p.monthSort?.cats).map(v=>s(v)),items:arr(p.monthSort?.items).map(v=>s(v))},
     cats:[],
     shade:p.shade&&p.shade.from?{from:s(p.shade.from,10),to:s(p.shade.to,10),label:s(p.shade.label)}:null,
@@ -472,7 +481,28 @@ function lastDone(i,before){
   return Object.keys(S.ticks).reduce((a,k)=>{const m=k.match(/^d(\d{4}-\d\d-\d\d):([^:]+)$/);return m&&ids.includes(m[2])&&m[1]<before&&m[1]>a?m[1]:a},"");
 }
 function nextDue(i,d){const last=lastDone(i,d);return {last,due:iso(last?add(parse(last),7*i.every):add(parse(i.from||YEAR+"-01-01"),7*i.every-1))}}
-const everyShown=()=>all(S.plan.daily).filter(i=>i.every&&live(i,iso(day)));
+const everyShown=()=>{const o=S.plan.everyOrder||[],at=i=>{const n=o.indexOf(i.id);return n<0?o.length:n};return all(S.plan.daily).filter(i=>i.every&&live(i,iso(day))).sort((a,b)=>at(a)-at(b))};
+/* Notes, reminders and to-dos for a day, kept at the top of Daily. An unticked to-do moves along with today.
+   They do not count in any score. */
+let memoForm=null;
+const MEMO={note:["Note","📝"],rem:["Reminder","🔔"],todo:["To-do",""]};
+const memoDay=m=>{if(m.kind!=="todo")return m.date;if(m.done)return m.on||m.date;const t=iso(now());return m.date<t?t:m.date};
+function memoCard(){
+  const f=memoForm;
+  return `<div class="pad notebox" id="memoform"><div class="pick">${Object.entries(MEMO).map(([v,[l]])=>`<button type="button" data-mkind="${v}" aria-pressed="${f.kind===v}">${l}</button>`).join("")}</div>
+  <textarea class="field" id="mf-text" data-mf="text" rows="2" maxlength="200" aria-label="${MEMO[f.kind][0]}" placeholder="${f.kind==="todo"?"What to do":f.kind==="rem"?"What to remember":"Write a note"}">${esc(f.text)}</textarea>
+  <label class="hint" for="mf-date">Date<input class="field" id="mf-date" data-mf="date" type="date" value="${esc(f.date)}"></label>
+  ${calAsk("data-mcal",f.cal,"Shows on its date.")}
+  <button class="btn main" data-act="msave">Save</button><button class="btn" data-act="mcancel">Cancel</button>${f.id?`<button class="btn bad" data-act="mdel">${confirmKey==="mdel"?"Tap again to delete":"Delete"}</button>`:""}</div>`;
+}
+function memoBox(k){
+  const rank={rem:0,todo:1,note:2},l=(S.plan.memos||[]).filter(m=>memoDay(m)===k).sort((a,b)=>(a.done-b.done)||rank[a.kind]-rank[b.kind]);
+  const line=m=>memoForm&&memoForm.id===m.id?memoCard():`<div class="memo m-${m.kind}${m.done?" done":""}">${m.kind==="todo"
+      ?`<button class="mtick" data-mtick="${esc(m.id)}" aria-pressed="${m.done}" aria-label="Done: ${esc(m.text)}"><i>✓</i></button>`
+      :`<span class="mic" aria-hidden="true">${MEMO[m.kind][1]}</span>`}<button class="mtext" data-medit="${esc(m.id)}" aria-label="Edit: ${esc(m.text)}">${esc(m.text)}</button></div>`;
+  return (l.length?`<div class="card memos">${l.map(line).join("")}</div>`:"")
+    +(memoForm&&!memoForm.id?`<div class="card">${memoCard()}</div>`:`<div class="memoadd"><button class="smallbtn" data-act="mnew">+ Note</button></div>`);
+}
 /* To-do lists such as groceries, kept under Calendar. A date and a link to a category, daily section or goal are optional.
    They stay until cleared and do not count in any score. */
 let listForm=null;
@@ -480,10 +510,14 @@ const listIcon=l=>/grocer|shop|market|buy/i.test(l.name)?"🛒":"📝";
 const linkGroups=()=>[["Categories",[...S.plan.areas.map(x=>["area:"+x.id,x.name]),...S.plan.cats.filter(c=>!S.plan.areas.some(x=>x.name===c.name)).map(c=>["cat:"+c.id,c.name])]],
   ["Daily sections",S.plan.daily.map(g=>["sec:"+g.id,g.title])],["Goals",S.plan.cats.flatMap(c=>c.goals.map(g=>["goal:"+g.id,g.name]))]];
 const linkName=v=>linkGroups().flatMap(g=>g[1]).find(x=>x[0]===v)?.[1]||"";
+function listRow(x){
+  const tickIt=`<button class="row ${x.done?"on":""}" data-ltick="${esc(x.id)}" aria-pressed="${x.done}"><span class="box">✓</span><span class="lbl"><span class="nm">${esc(x.text)}</span></span></button>`;
+  return x.done?`<div class="donerow">${tickIt}<label class="doneon">${x.on?esc(fmt(parse(x.on),{day:"numeric",month:"short"})):"Add date"}<input type="date" data-ldate="${esc(x.id)}" value="${esc(x.on||"")}" aria-label="Date done: ${esc(x.text)}"></label></div>`:tickIt;
+}
 function listOne(l){
   const id="list-"+l.id,n=l.items.filter(x=>x.done).length,info=[l.date?fmt(parse(l.date),{weekday:"short",day:"numeric",month:"short"}):"",linkName(l.link)].filter(Boolean).join(" · ");
   if(listForm&&listForm.id===l.id)return listCard();
-  return `<details data-n="${esc(id)}" ${open[id]?"open":""}><summary><span><span class="ico" aria-hidden="true">${listIcon(l)}</span>${esc(l.name)}${info?`<em class="linfo">${esc(info)}</em>`:""}</span><span class="count">${n} of ${l.items.length}</span></summary>${l.items.map(x=>`<button class="row ${x.done?"on":""}" data-ltick="${esc(x.id)}" aria-pressed="${x.done}"><span class="box">✓</span><span class="lbl"><span class="nm">${esc(x.text)}</span></span></button>`).join("")}<div class="addline"><input class="field" id="li-${esc(l.id)}" data-li="${esc(l.id)}" maxlength="80" placeholder="Add item" aria-label="New item for ${esc(l.name)}" autocomplete="off"><button class="smallbtn" data-ladd="${esc(l.id)}">Add</button></div><div class="pills">${n?`<button data-lclear="${esc(l.id)}">Clear ticked</button>`:""}<button data-ledit="${esc(l.id)}">✎ Edit list</button><button data-ldel="${esc(l.id)}">${confirmKey==="ld"+l.id?"Tap again to delete":"Delete list"}</button></div></details>`;
+  return `<details data-n="${esc(id)}" ${open[id]?"open":""}><summary><span><span class="ico" aria-hidden="true">${listIcon(l)}</span>${esc(l.name)}${info?`<em class="linfo">${esc(info)}</em>`:""}</span><span class="count">${n} of ${l.items.length}</span></summary>${l.items.filter(x=>!x.done).map(listRow).join("")}<div class="addline"><input class="field" id="li-${esc(l.id)}" data-li="${esc(l.id)}" maxlength="80" placeholder="Add item" aria-label="New item for ${esc(l.name)}" autocomplete="off"><button class="smallbtn" data-ladd="${esc(l.id)}">Add</button></div>${n?`<div class="donehead">Done</div>${l.items.filter(x=>x.done).sort((a,b)=>(b.on||"").localeCompare(a.on||"")).map(listRow).join("")}`:""}<div class="pills">${n?`<button data-lclear="${esc(l.id)}">Clear ticked</button>`:""}<button data-ledit="${esc(l.id)}">✎ Edit list</button><button data-ldel="${esc(l.id)}">${confirmKey==="ld"+l.id?"Tap again to delete":"Delete list"}</button></div></details>`;
 }
 function listCard(){
   const f=listForm;
@@ -491,6 +525,7 @@ function listCard(){
   <label class="hint" for="lf-name">Name<input class="field" id="lf-name" data-lf="name" maxlength="30" value="${esc(f.name)}" placeholder="e.g. Groceries"></label>
   <label class="hint" for="lf-date">Date (optional)<input class="field" id="lf-date" data-lf="date" type="date" value="${esc(f.date)}"></label>
   <label class="hint" for="lf-link">Related to (optional)<select class="field" id="lf-link" data-lf="link"><option value="">None</option>${linkGroups().map(([g,l])=>l.length?`<optgroup label="${g}">${l.map(([v,t])=>`<option value="${esc(v)}" ${v===f.link?"selected":""}>${esc(t)}</option>`).join("")}</optgroup>`:"").join("")}</select></label>
+  ${calAsk("data-lcal",f.cal,"Shows on the date above.")}
   <button class="btn main" data-act="lsave">Save</button><button class="btn" data-act="lcancel">Cancel</button></div>`;
 }
 /* Dated lists first, soonest at the top. */
@@ -508,13 +543,14 @@ function listAdd(id){
 }
 function listSave(){
   const f=listForm,name=f.name.trim().slice(0,30);if(!name){message="Type a name first.";return false}
+  if(f.cal&&!f.date){message="Add a date to show it on Calendar.";return false}
   let l=(S.plan.lists=S.plan.lists||[]).find(l=>l.id===f.id);
   if(!l){l={id:uid(),items:[]};S.plan.lists.push(l);open["list-"+l.id]=true}
-  Object.assign(l,{name,date:f.date,link:f.link});listForm=null;save();return true;
+  Object.assign(l,{name,date:f.date,link:f.link,cal:!!f.cal});listForm=null;save();return true;
 }
 function everyBox(){
   const l=everyShown();
-  return l.length?`<div class="card"><h2>Every few weeks</h2>${l.map(i=>row(dk(),i)).join("")}</div>`:"";
+  return l.length?`<div class="card">${l.map(i=>row(dk(),i)).join("")}</div>`:"";
 }
 function dueNote(p,i,view){
   if(i.every){const k=view||iso(day),word=d=>fmt(parse(d),{day:"numeric",month:"short"});
@@ -784,6 +820,8 @@ function saveDate(){
 
 function block(c){
   const wrap=(cls,body)=>`<div class="${cls}"><h3 class="group">${esc(CATS[cls])}</h3>${body}</div>`;
+  if(c==="every"){const l=everyShown();if(!l.length)return "";
+    return wrap("every",arranging?`<div class="card">${l.map((i,x)=>`<div class="row"><span class="lbl">${ico(i)}${esc(i.label)}</span>${arrows("every",i.id,i.label,x,l.length)}</div>`).join("")}</div>`:everyBox())}
   if(c==="daily")return wrap("daily",arranging?arrangeCards("daily"):S.plan.daily.map((g,x)=>section(g.id,g.title,dk(),onDay(g.items),x===0)).join("")+addBox());
   if(c==="weekly")return arranging?wrap("weekly",arrangeCards("weekly")):weekBox();
   if(c==="monthly")return arranging?wrap("monthly",arrangeCards("monthly","This month")+arrangeCards("biweekly","Twice a month")):monthBox();
@@ -852,12 +890,6 @@ function need(a){
   return Math.max(1,Math.round(total/30.44*(i.goal||1)*(task.kind==="biweekly"?2:1)));
 }
 const have=a=>{if(!a.item)return +get("c:"+a.id)||0;if(a.per)return amountOf(a);if(aimOf(a)==="own")return linked(a.item);const p=plan(a);return linked(a.item,p.from,p.to)};
-function progress(a){
-  const {from,task}=plan(a),t=need(a);if(!t||a.item&&!task)return "";
-  const v=have(a),q=actionP(a),of_=a.per||a.unit?money(v,a.unit)+" of "+money(t,a.unit):v+" of "+t+" "+(task?.kind==="daily"&&!task.i.every?"days":"times");
-  return `<div class="prog"><div class="big"><b>${pct(q)}%</b><span>${esc(of_)}</span></div>
-  <div class="bar" aria-hidden="true"><i style="width:${pct(q)}%"></i></div>${a.from?"":`<p>Starts ${esc(dm(from))}</p>`}</div>`;
-}
 /* A linked action finishes from ticks made elsewhere, so its finish date is filled in here. */
 function dateLinked(){
   if(!S.plan)return;
@@ -979,20 +1011,50 @@ function planDates(){
   S.plan.cats.forEach(c=>c.goals.forEach(g=>flat(g.actions).forEach(a=>{if(a.cal&&a.to){const fin=actionP(a)>=1;out.push({date:a.to,ic:a.ic||g.ic||"🎯",text:actionName(a),sub:(fin?"Done":"Due")+" · "+g.name,done:fin})}})));
   all(S.plan.daily).filter(i=>i.every&&i.cal).forEach(i=>{const last=lastDone(i,"9999"),due=last?iso(add(parse(last),7*i.every)):nextDue(i,iso(MIN)).due;
     if(live(i,due))out.push({date:due,ic:i.ic||"🔁",text:i.label,sub:"Due · every "+plural(i.every,"week"),done:false})});
+  S.plan.cats.forEach(c=>c.goals.forEach(g=>{if(g.cal&&g.to){const fin=goalP(g)>=1;out.push({date:g.to,ic:g.ic||"🎯",text:g.name,sub:(fin?"Done":"Goal end date"),done:fin})}}));
+  /* Weekly and monthly tasks repeat, so they share one line in the list below the calendar. */
+  for(const key of ["weekly","monthly","biweekly"])for(const i of all(S.plan[key])){if(!i.cal)continue;
+    const days=key==="weekly"?i.days||[]:[i.due,i.due2].filter(Boolean);if(!days.length)continue;
+    const sub=key==="weekly"?"Every "+days.map(d=>DAY[d]).join(", "):key==="monthly"?"Every month":"Twice a month",add_=k=>{if(live(i,k))out.push({date:k,ic:i.ic||"🔁",text:i.label,sub,done:false,rep:i.id})};
+    if(key==="weekly"){for(let d=MIN;iso(d)<=iso(MAX);d=add(d,1))if(days.includes(d.getDay()))add_(iso(d))}
+    else for(let m=1;m<=12;m++)for(const n of dueDays(i,m))add_(iso(D(YEAR,m,n)))}
+  all(S.plan.daily).filter(i=>i.on&&i.cal).forEach(i=>out.push({date:i.on,ic:i.ic||"📌",text:i.label,sub:"One day",done:false}));
+  (S.plan.lists||[]).forEach(l=>{if(l.cal&&l.date){const n=l.items.filter(x=>x.done).length;out.push({date:l.date,ic:listIcon(l),text:l.name,sub:"List · "+n+" of "+l.items.length,done:!!l.items.length&&n===l.items.length})}});
+  (S.plan.memos||[]).forEach(m=>{if(m.cal)out.push({date:memoDay(m),ic:MEMO[m.kind][1]||"✅",text:m.text,sub:MEMO[m.kind][0],done:m.done})});
   return out.sort((a,b)=>a.date.localeCompare(b.date));
+}
+/* Steps chosen in the form: existing tasks, whose ticks then count by themselves, and typed names. */
+const pickedSteps=f=>(f.picks?.length||0)+(f.typed?.length||0)+(f.stepname?.trim()?1:0);
+function stepPicker(f,self){
+  const taken=(self?.steps||[]).map(x=>x.item);
+  const list=taskList().filter((t,x,all)=>!taken.includes(t.i.id)&&all.findIndex(o=>o.kind===t.kind&&o.i.label===t.i.label)===x);
+  const fold=(id,title,l)=>{const n=l.filter(t=>f.picks.includes(t.i.id)).length;
+    return l.length?`<details class="picks" data-n="${id}" ${open[id]?"open":""}><summary><span>${title}</span><span class="count">${n?n+" chosen":""}</span></summary><div class="pick">${l.map(t=>`<button type="button" data-pickstep="${esc(t.i.id)}" aria-pressed="${f.picks.includes(t.i.id)}">${esc(t.i.label)}</button>`).join("")}</div></details>`:""};
+  return `<div class="hint">Steps (optional)</div>${fold("pick-daily","Pick from your daily tasks",list.filter(t=>t.kind==="daily"))}${fold("pick-other","Pick weekly or monthly tasks",list.filter(t=>t.kind!=="daily"))}
+  <div class="addline flat"><input class="field" id="gf-stepname" data-gfield="stepname" maxlength="100" value="${esc(f.stepname||"")}" placeholder="Or type your own step" aria-label="Your own step"><button type="button" class="smallbtn" data-act="stepadd">Add</button></div>
+  ${f.typed.length?`<div class="pick">${f.typed.map((t,x)=>`<button type="button" data-stepdel="${x}" aria-pressed="true" aria-label="Remove ${esc(t)}">${esc(t)} ✕</button>`).join("")}</div>`:""}`;
+}
+function typedStep(){const t=goalForm.stepname?.trim();if(t){goalForm.typed.push(t.slice(0,100));goalForm.stepname=""}}
+function addSteps(a){
+  typedStep();const f=goalForm;if(!f.picks.length&&!f.typed.length)return;
+  adopt(a);const base={ic:"",from:"",to:"",target:0,per:0,unit:"",aim:"",item:"",slot:"",cal:false};
+  const tasks=f.picks.map(id=>taskList().find(t=>t.i.id===id)).filter(Boolean);
+  a.steps=[...(a.steps||[]),...tasks.map(t=>({...base,id:uid(),name:t.i.label,ic:t.i.ic||"",item:t.i.id,aim:t.kind==="daily"&&!t.i.every?"7":"5",steps:[]})),...f.typed.map(name=>({...base,id:uid(),name,steps:[]}))];
+  open["act-"+a.id]=true;
 }
 function goalCard(){
   const f=goalForm,word={cat:"category",goal:"goal",action:"action item"}[f.kind];
   const inp=(k,label,type="text",hint="")=>`<label class="hint" for="gf-${k}">${label}<input class="field" id="gf-${k}" type="${type}" data-gfield="${k}" ${type==="text"?`maxlength="${k==="why"?200:f.kind==="cat"?30:f.kind==="goal"?80:100}"`:""} value="${esc(f[k]||"")}" placeholder="${esc(hint)}" ${type==="number"?'min="0" inputmode="numeric"':""}></label>`;
   const where=!f.pick||f.kind==="cat"?"":`<label class="hint" for="gf-parent">${f.kind==="goal"?"Category":"Goal"}<select class="field" id="gf-parent" data-gfield="parent">${(f.kind==="goal"?S.plan.cats.map(c=>[c.id,c.name]):S.plan.cats.flatMap(c=>c.goals.map(g=>[g.id,c.name+" › "+g.name]))).map(([v,l])=>`<option value="${esc(v)}" ${v===f.parent?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
   const self=f.kind==="action"&&f.id?findAction(f.parent,f.id):null,many=hasSteps(self);
-  const own=f.kind==="action"&&!f.slot&&!many;
+  const top=f.kind==="action"&&!f.slot&&!f.under,fresh=top&&!f.id&&pickedSteps(f)>0;
+  const own=f.kind==="action"&&!f.slot&&!many&&!fresh;
+  const stepPart=top?stepPicker(f,self):"";
   /* An item without steps of its own can be tucked under another one. */
   const others=f.kind==="action"&&!f.slot&&!many&&f.id?findGoal(f.parent).actions.filter(x=>x.id!==f.id&&!x.slot):[];
   const put=others.length?`<label class="hint" for="gf-put">Make it a step of<select class="field" id="gf-put" data-gfield="put"><option value="">Nothing, keep it on its own</option>${others.map(x=>`<option value="${esc(x.id)}" ${x.id===f.put?"selected":""}>${esc(actionName(x))}</option>`).join("")}</select></label>`:"";
-  const addStep=self&&!f.under&&!f.slot&&!many?`<button class="btn" data-gf="action" data-id="" data-parent="${esc(f.parent)}" data-under="${esc(f.id)}">+ Add a step under this</button>`:"";
   const ask=own?`<div class="hint">Already one of your habits?</div><div class="pick">${[["yes","Yes, pick it",f.habit===true],["no","No, it's new",f.habit===false]].map(([v,l,on])=>`<button type="button" data-habit="${v}" aria-pressed="${on}">${l}</button>`).join("")}</div>`:"";
-  if(own&&f.habit===null)return `<div class="pad notebox" id="goalform"><strong>New ${f.under?"step":word}</strong>${where}${ask}<button class="btn" data-act="gcancel">Cancel</button></div>`;
+  if(own&&f.habit===null&&!top)return `<div class="pad notebox" id="goalform"><strong>New ${f.under?"step":word}</strong>${where}${ask}<button class="btn" data-act="gcancel">Cancel</button></div>`;
   const groups=own&&f.habit?[["daily","Daily"],["weekly","Weekly"],["biweekly","Twice a month"],["monthly","Monthly"]].map(([kind,l])=>{const list=taskList().filter((t,x,all)=>t.kind===kind&&all.findIndex(o=>o.kind===kind&&o.i.label===t.i.label)===x||t.kind===kind&&t.i.id===f.item);
       return list.length?`<optgroup label="${l}">${list.map(t=>`<option value="${esc(t.i.id)}" ${t.i.id===f.item?"selected":""}>${esc(t.i.label)}</option>`).join("")}</optgroup>`:""}).join(""):"";
   const habit=own&&f.habit?`<label class="hint" for="gf-item">Which habit?<select class="field" id="gf-item" data-gfield="item"><option value="">Choose one</option>${groups}</select></label>`:"";
@@ -1014,30 +1076,36 @@ function goalCard(){
   const aim=own&&f.habit&&f.item?`<div class="hint">How often do you aim to do it?</div><div class="pick">${aims.map(([v,l])=>`<button type="button" data-aim="${v}" aria-pressed="${daily?f.aim===v:(f.aim==="own")===(v==="own")}">${l}</button>`).join("")}</div>`:"";
   return `<div class="pad notebox" id="goalform"><strong>${f.id?"Edit":"New"} ${f.under?"step":word}</strong>${where}${many?'<div class="hint">Its progress comes from its steps.</div>':""}
   ${ask}${habit}${inp("name",f.slot?"Title":own&&f.habit?"Name (optional)":"Name","text",f.slot?f.fallback:own&&f.habit?"Same as the habit":"")}
+  ${stepPart}
   ${picker("gf",f.ic)}
   ${f.kind==="goal"?inp("why","Why it matters (optional)"):""}
-  ${maker}${counted?amounts()+inp("target","Target (total)","number","e.g. 6000"):aim+(own&&(!f.habit||f.aim==="own")?inp("target",f.habit?"Your number":f.make&&f.per?"Target (total)":"Target (optional)","number",f.habit?"e.g. 100":f.make?"e.g. 6000":"e.g. 10"):"")}
+  ${maker}${counted?amounts()+inp("target","Target (total)","number","e.g. 6000"):aim+(own&&f.habit!==null&&(!f.habit||f.aim==="own")?inp("target",f.habit?"Your number":f.make&&f.per?"Target (total)":"Target (optional)","number",f.habit?"e.g. 100":f.make?"e.g. 6000":"e.g. 10"):"")}
   ${put}${f.kind==="action"?inp("from","Start date (optional)","date")+inp("to","Due date (optional)","date"):""}${f.kind==="goal"?inp("from","Start date (optional)","date")+inp("to","End date (optional)","date"):""}
-  ${f.kind==="action"?calAsk("data-gcal",f.cal,"Shows on its due date."):""}
-  ${addStep}<button class="btn main" data-act="gsave">Save</button><button class="btn" data-act="gcancel">Cancel</button>${f.id?`<button class="btn bad" data-act="gdel">${confirmKey==="gdel"?"Tap again to delete":"Delete"}</button>`:""}</div>`;
+  ${f.kind==="action"?calAsk("data-gcal",f.cal,"Shows on its due date."):f.kind==="goal"?calAsk("data-gcal",f.cal,"Shows on its end date."):""}
+  <button class="btn main" data-act="gsave">Save</button><button class="btn" data-act="gcancel">Cancel</button>${f.id?`<button class="btn bad" data-act="gdel">${confirmKey==="gdel"?"Tap again to delete":"Delete"}</button>`:""}</div>`;
 }
 const formFor=(kind,id,parent,under="")=>goalForm&&goalForm.kind===kind&&goalForm.id===id&&goalForm.parent===parent&&(goalForm.under||"")===under?goalCard():"";
+/* One quiet line for each action item: a tick box if it can be ticked, its name, and a thin bar if it counts
+   something. Tapping the name opens the details, its steps and Edit. */
 function actionRow(g,a,under=""){
-  const v=actionP(a)>=1,st=status(a),name=actionName(a),tag=st?`<span class="tag ${st[0]}">${st[1]}</span>`:"",many=hasSteps(a);
-  const from=a.item?taskList().find(t=>t.i.id===a.item):null;
-  const sub=[span(a),!many&&a.item?`🔗 ${from?from.i.label:"a removed habit"}`:""].filter(Boolean).join(" · ");
-  const count=!many&&a.target&&!a.item;
-  const box=many||count?"":`<button data-gt="${esc(doneKey2(a))}" data-id="${esc(a.id)}" aria-pressed="${!!get(doneKey2(a))}" aria-label="Done: ${esc(name)}"><span class="box">✓</span></button>`;
-  const step=count?`<span class="step"><button data-gc="${esc(a.id)}" data-d="-1" aria-label="Less">−</button><b>${have(a)}/${a.target}</b><button data-gc="${esc(a.id)}" data-d="1" aria-label="More">+</button></span>`:"";
-  /* A step stays on one line, with its percentage instead of a progress box. */
-  const share=under&&a.item?`<span class="share">${pct(actionP(a))}%</span>`:"";
-  let below="";
-  if(many){
-    const id="steps-"+a.id,did=a.steps.filter(x=>actionP(x)>=1).length,q=actionP(a);
-    below=`<div class="prog"><div class="big"><b>${pct(q)}%</b><span>${did} of ${a.steps.length} steps done</span></div><div class="bar" aria-hidden="true"><i style="width:${pct(q)}%"></i></div></div>
-    <details class="steps" data-n="${esc(id)}" ${open[id]?"open":""}><summary><span>${a.steps.length} ${a.steps.length===1?"step":"steps"}</span></summary>${a.steps.map(x=>actionRow(g,x,a.id)).join("")}<div class="pills"><button data-gf="action" data-id="" data-parent="${esc(g.id)}" data-under="${esc(a.id)}">+ Step</button></div>${formFor("action","",g.id,a.id)}</details>`;
-  }else if(!under&&(a.item||a.target))below=progress(a);
-  return `<div class="item"><div class="row ${v?"on":""}">${box}<span class="lbl"><span class="nm">${ico(a)}${esc(name)}</span>${tag||sub?`<em>${tag}${esc(sub)}</em>`:""}</span>${share}${step}</div><button class="pen" data-gf="action" data-id="${esc(a.id)}" data-parent="${esc(g.id)}" aria-label="Edit ${esc(name)}">✎</button></div>${below}${formFor("action",a.id,g.id,under)}${many?"":formFor("action","",g.id,a.id)}`;
+  const q=actionP(a),v=q>=1,st=status(a),name=actionName(a),many=hasSteps(a);
+  const from=a.item?taskList().find(t=>t.i.id===a.item):null,t=many?0:need(a),shown=many||t&&(!a.item||from);
+  const count=!many&&a.target&&!a.item,key="act-"+a.id;
+  const o=!!open[key]||!!goalForm&&goalForm.kind==="action"&&(goalForm.id===a.id||goalForm.under===a.id);
+  const box=many||count?"":`<button class="tk ${v?"on":""}" data-gt="${esc(doneKey2(a))}" data-id="${esc(a.id)}" aria-pressed="${!!get(doneKey2(a))}" aria-label="Done: ${esc(name)}"><span class="box">✓</span></button>`;
+  const urgent=st&&(st[0]==="late"||st[0]==="soon")?`<span class="tag ${st[0]}">${st[1]}</span>`:"";
+  let more="";
+  if(o){
+    const amount=many?a.steps.filter(x=>actionP(x)>=1).length+" of "+a.steps.length+" steps done"
+      :!shown?"":a.per||a.unit?money(have(a),a.unit)+" of "+money(t,a.unit):have(a)+" of "+t+" "+(from?.kind==="daily"&&!from.i.every?"days":"times");
+    const info=[amount,span(a),shown&&!many&&!a.from?"Starts "+dm(plan(a).from):"",!many&&a.item?"🔗 "+(from?from.i.label:"a removed habit"):""].filter(Boolean).join(" · ");
+    const step=count?`<span class="step"><button data-gc="${esc(a.id)}" data-d="-1" aria-label="Less">−</button><b>${have(a)}/${a.target}</b><button data-gc="${esc(a.id)}" data-d="1" aria-label="More">+</button></span>`:"";
+    more=`<div class="more"><span>${esc(info)}</span>${step}<button class="pen" data-gf="action" data-id="${esc(a.id)}" data-parent="${esc(g.id)}" aria-label="Edit ${esc(name)}">✎</button></div>`
+      +formFor("action",a.id,g.id,under)
+      +(!under&&!a.slot?`<div class="steps">${(a.steps||[]).map(x=>actionRow(g,x,a.id)).join("")}<div class="pills"><button data-gf="action" data-id="" data-parent="${esc(g.id)}" data-under="${esc(a.id)}">+ Step</button></div></div>`:"")
+      +formFor("action","",g.id,a.id);
+  }
+  return `<div class="act ${v?"done":""}"><div class="top">${box}<button class="name" data-exp="${esc(key)}" aria-expanded="${o}"><span class="line1"><span class="nm">${ico(a)}${esc(name)}</span>${urgent}${shown?`<span class="pc">${pct(q)}%</span>`:""}</span>${shown?`<span class="hair" aria-hidden="true"><i style="width:${pct(q)}%"></i></span>`:""}</button></div>${more}</div>`;
 }
 function goalBox(c,g){
   const q=goalP(g),id="goal-"+g.id,n=g.actions.filter(a=>actionP(a)>=1).length;
@@ -1075,7 +1143,7 @@ function openGoalForm(kind,id,parent,under=""){
   if(id&&kind==="action")under=findGoal(parent).actions.find(a=>a.steps?.some(s=>s.id===id))?.id||"";
   if(under)open["steps-"+under]=true;
   if(id)x=kind==="cat"?S.plan.cats.find(c=>c.id===id):kind==="goal"?findGoal(id):findAction(parent,id);
-  goalForm={kind,id,parent,under,put:under,cal:!!x.cal,name:x.slot?get(x.slot)||"":x.name||"",fallback:x.name||"",why:x.why||"",ic:x.ic||"",from:x.from||"",to:x.to||"",target:x.target||"",per:x.per||"",unit:x.unit||"",hadPer:!!x.per,make:false,freq:"month",due:"",due2:"",area:S.plan.areas[0]?.id||"new",newcat:"",slot:x.slot||"",item:x.item||"",aim:x.aim||(x.target?"own":"5"),habit:id?!!x.item:null};
+  goalForm={kind,id,parent,under,put:under,picks:[],typed:[],stepname:"",cal:!!x.cal,name:x.slot?get(x.slot)||"":x.name||"",fallback:x.name||"",why:x.why||"",ic:x.ic||"",from:x.from||"",to:x.to||"",target:x.target||"",per:x.per||"",unit:x.unit||"",hadPer:!!x.per,make:false,freq:"month",due:"",due2:"",area:S.plan.areas[0]?.id||"new",newcat:"",slot:x.slot||"",item:x.item||"",aim:x.aim||(x.target?"own":"5"),habit:id?!!x.item:null};
 }
 const goalList=f=>f.kind==="cat"?S.plan.cats:f.kind==="goal"?S.plan.cats.find(c=>c.id===f.parent).goals:f.under?findAction(f.parent,f.under).steps:findGoal(f.parent).actions;
 /* When the first step is added, whatever the item was counting moves into a step of its own, so no ticks are lost. */
@@ -1097,7 +1165,7 @@ function makeHabit(f,name,ic,dated){
   g.items.push(i);return i.id;
 }
 function saveGoal(){
-  const f=goalForm,many=f.kind==="action"&&f.id&&hasSteps(findAction(f.parent,f.id)),own=f.kind==="action"&&!f.slot&&!many,task=own&&f.habit?taskList().find(t=>t.i.id===f.item):null;
+  const f=goalForm,many=f.kind==="action"&&f.id&&hasSteps(findAction(f.parent,f.id)),top=f.kind==="action"&&!f.slot&&!f.under,fresh=top&&!f.id&&pickedSteps(f)>0,own=f.kind==="action"&&!f.slot&&!many&&!fresh,task=own&&f.habit?taskList().find(t=>t.i.id===f.item):null;
   if(own&&f.habit===null){message="First choose whether it is one of your habits.";return false}
   if(own&&f.habit&&!task){message="Pick the habit from the list.";return false}
   const make=own&&f.habit===false&&f.make,per=Math.max(0,+f.per||0);
@@ -1110,16 +1178,18 @@ function saveGoal(){
   const name=f.name.trim()||(task?task.i.label:"");
   if(!name&&!f.slot){message="Type a name first.";return false}
   if(f.kind==="action"&&f.cal&&!f.to){message="Add a due date to show it on Calendar.";return false}
+  if(f.kind==="goal"&&f.cal&&!f.to){message="Add an end date to show it on Calendar.";return false}
   if(f.from&&f.to&&f.to<f.from){message="The due date is before the start date.";return false}
   if(f.under&&!f.id){const up=findAction(f.parent,f.under);adopt(up);up.steps=up.steps||[]}
   const list=goalList(f);let x=list.find(i=>i.id===f.id);
   if(!x){x={id:uid()};if(f.kind==="cat")x.goals=[];if(f.kind==="goal"){x.actions=[];open["goal-"+x.id]=true}list.push(x)}
   if(f.slot)set(f.slot,name.slice(0,100));else x.name=name.slice(0,f.kind==="cat"?30:100);
   x.ic=f.ic.trim().slice(0,12)||(task?task.i.ic||"":"");
-  if(f.kind==="goal"){x.why=f.why.trim();x.from=f.from;x.to=f.to}
-  if(f.kind==="action"){x.from=f.from;x.to=f.to;x.cal=!!f.cal;if(!f.slot&&!many){x.item=f.habit?f.item:"";x.aim=f.habit?f.aim:"";x.target=f.habit&&f.aim!=="own"&&!(f.hadPer&&per)?0:Math.max(0,Math.floor(+f.target)||0);
+  if(f.kind==="goal"){x.why=f.why.trim();x.from=f.from;x.to=f.to;x.cal=!!f.cal}
+  if(f.kind==="action"){x.from=f.from;x.to=f.to;x.cal=!!f.cal;if(!f.slot&&!many&&!fresh){x.item=f.habit?f.item:"";x.aim=f.habit?f.aim:"";x.target=f.habit&&f.aim!=="own"&&!(f.hadPer&&per)?0:Math.max(0,Math.floor(+f.target)||0);
     x.per=make||f.habit&&f.hadPer?per:0;x.unit=make||f.habit&&f.hadPer?f.unit.trim().slice(0,8):"";if(f.habit&&f.hadPer&&per)x.aim="own";
     if(make){x.item=makeHabit(f,name,x.ic,dated);x.aim=x.target?"own":"5"}}}
+  if(top)addSteps(x);
   /* Move it under another item, or back out on its own. */
   if(f.kind==="action"&&f.id&&!f.slot&&!many&&(f.put||"")!==f.under){
     list.splice(list.indexOf(x),1);
@@ -1173,22 +1243,21 @@ function habitBox(){
     const months=Array.from({length:12},(_,m)=>[fmt(D(YEAR,m+1,1),{month:"narrow"}),rate(all_.filter(x=>x[0].getMonth()===m).flatMap(x=>x[1])),fmt(D(YEAR,m+1,1),{month:"long"})]);
     const sub=(id,title,body)=>`<div class="hbx" id="${id}"><h4>${title}</h4>${body}</div>`;
     skyTop=habitSky(inSky,`Your ${esc(fmt(f,{month:"long"}))} sky`);
-    return sub("hv-dates",`Which dates, ${esc(fmt(f,{month:"long"}))}`,`<div class="heat">${g}</div><p>Solid green is done, faded green is partly done, grey is missed.</p>`)
+    return `<div class="hbx" id="hv-dates"><div class="heat">${g}</div><p>Filled is done, outlined is partly done, faded is missed.</p></div>`
+      +`<details class="insights" data-n="insights" ${open.insights?"open":""}><summary><span>More insights</span></summary>`
       +sub("hv-week","By weekday",cols(week)+best(week,"Strongest","Needs love"))
-      +sub("hv-month","By month",cols(months)+best(months.map(m=>[m[2],m[1]]),"Best","Hardest"))};
+      +sub("hv-month","By month",cols(months)+best(months.map(m=>[m[2],m[1]]),"Best","Hardest"))+`</details>`};
   const label=o=>items.filter(x=>x.i.label===o.i.label&&!x.i.till).length>1?o.i.label+" ("+o.g.title+")":o.i.label;
-  /* One folding section per category, the weakest category first. Bar colours still say how well each habit goes. */
-  const colour=p=>p<50?"--bad":p<80?"--mark":"--done";
-  const hb=r=>`<button class="hb" style="--c:var(${colour(r.p)})" data-hb="${esc(r.i.id)}"><span>${ico(r.i)}${esc(r.name)}<em>${r.a} of ${r.b} days, ${r.p}%</em></span><u><i style="width:${r.p}%"></i></u></button>`;
   /* Every category gets a button in every month; one with nothing ticked yet has no score and goes last. */
   const groups=cats_.map(x=>{const l=rows.filter(r=>areaOf(r.i)===x.a.id);
     return {a:x.a,p:l.length?Math.round(l.reduce((n,r)=>n+r.a,0)/l.reduce((n,r)=>n+r.b,0)*100):null}}).sort((x,y)=>(x.p??101)-(y.p??101));
-  /* Two rows of buttons: a category, then a habit in it (or the whole category). The dot colour says how it is going. */
-  const curId=cat?cat.a.id:pick?areaOf(pick.i):null,cur=cats_.find(x=>x.a.id===curId);
-  const chip=(v,t,on,p)=>`<button data-hb="${esc(v)}" aria-pressed="${on}">${p===undefined||p===null?"":`<i class="dot" style="background:var(${colour(p)})"></i>`}${t}${p===undefined||p===null?"":` <small>${p}%</small>`}</button>`;
-  const list=`<div class="hchips">${chip("","All",curId===null)}${groups.map(({a,p})=>chip("a:"+a.id,`${esc(a.ic||"🔹")} ${esc(a.name)}`,curId===a.id,p)).join("")}</div>`
-    +(cur?`<div class="hchips sub">${chip("a:"+cur.a.id,"All "+esc(cur.a.name),!!cat)}${cur.l.filter(o=>!o.i.till||!items.some(x=>x.i.prev?.includes(o.i.id))).map(o=>{const r=rows.find(x=>x.i.id===o.i.id);return chip(o.i.id,esc(label(o)),pick===o,r?r.p:null)}).join("")}</div>`:"")
-    +`<p class="hint" style="margin:0 14px 6px">${rows.length?"Red needs love, orange is getting there, green is doing great.":"No ticks for this month yet."}</p>`;
+  /* One dropdown: everything, a category, or one habit, each with its score for the month. */
+  const pct=p=>p===undefined||p===null?"":" · "+p+"%";
+  const opt=(v,t,p)=>`<option value="${esc(v)}" ${habitOpen===v?"selected":""}>${esc(t)}${pct(p)}</option>`;
+  const total=rows.length?Math.round(rows.reduce((n,r)=>n+r.a,0)/rows.reduce((n,r)=>n+r.b,0)*100):null;
+  const list=`<div class="hsel"><select class="field" data-hbsel aria-label="Which habits to show">${opt("","All habits",total)}${groups.map(({a,p})=>{const x=cats_.find(c=>c.a.id===a.id);
+      return `<optgroup label="${esc(a.name)}">${opt("a:"+a.id,"All "+a.name,p)}${x.l.filter(o=>!o.i.till||!items.some(y=>y.i.prev?.includes(o.i.id))).map(o=>opt(o.i.id,label(o),rows.find(r=>r.i.id===o.i.id)?.p)).join("")}</optgroup>`}).join("")}</select></div>`
+    +(rows.length?"":`<p class="hint" style="margin:0 14px 6px">No ticks for this month yet.</p>`);
   const nav=`<div class="bar-row" style="padding:8px 14px 0"><button class="smallbtn" data-hm="-1" aria-label="Previous month">‹</button><strong>${esc(fmt(D(YEAR,habitMonth,1),{month:"long"}))}</strong><button class="smallbtn" data-hm="1" aria-label="Next month">›</button></div>`;
   const body=items.length?nav+list+views():'<div class="pad hint">No daily habits yet.</div>';
   return skyTop+`<div class="card habits">${body}</div>`;
@@ -1198,11 +1267,11 @@ today(){
   const k=iso(day),[n,t]=count(dk(),onDay(all(S.plan.daily)));
   return head(fmt(day,{weekday:"long"}),fmt(day,{day:"numeric",month:"long",year:"numeric"})+(k===iso(now())?" · today":""),true)
   +dayDates(k)
+  +memoBox(k)
   +jar(n,t)
   +(shaded(k)?`<div class="card">${tick(dk()+"shade",S.plan.shade.label)}</div>`:"")
   +`<div class="bar-row" style="justify-content:flex-end;margin:0 0 4px"><button class="smallbtn" data-act="arrange">${arranging?"Done":"Arrange"}</button></div>`
   +(arranging?`<div class="card"><div class="row head"><span class="lbl">Sections</span></div>${S.plan.order.map((c,x,l)=>`<div class="row"><span class="lbl">${esc(CATS[c])}</span>${arrows("cat",c,CATS[c],x,l.length)}</div>`).join("")}</div>`:"")
-  +(arranging?"":everyBox())
   +S.plan.order.map(c=>block(c)).join("");
 },
 week(){
@@ -1254,8 +1323,8 @@ cal(){
   const f=D(YEAR,month,1),len=D(YEAR,month+1,0).getDate(),inMonth=[],next=forecast();
   const health=calView==="health",t=health?healthPick():null,isP=t?.type==="period",mood=t?.id==="mood",dates=Array.from({length:len},(_,x)=>iso(D(YEAR,month,x+1)));
   let g=["M","T","W","T","F","S","S"].map(x=>`<span>${x}</span>`).join("")+"<span></span>".repeat((f.getDay()+6)%7);
-  const planned=health?[]:planDates(),mineMonth=planned.filter(p=>+p.date.slice(5,7)===month&&p.date.startsWith(String(YEAR)));
-  for(let x=1;x<=len;x++){const d=D(YEAR,month,x),k=iso(d),ev=events(k),per=isPeriod(k),mine=health?[]:planned.filter(p=>p.date===k),pics=ev.filter(e=>e.ic).sort((a,b)=>(a.sec==="holiday")-(b.sec==="holiday")).map(e=>e.ic).concat(mine.map(p=>p.ic),health?[]:(S.plan.lists||[]).filter(l=>l.date===k).map(listIcon)),mark=pics.length>2?esc(pics[0])+"+"+(pics.length-1):esc(pics.join(""));inMonth.push(...ev);
+  const planned=health?[]:planDates(),mineMonth=planned.filter(p=>+p.date.slice(5,7)===month&&p.date.startsWith(String(YEAR))).filter((p,x,l)=>!p.rep||l.findIndex(o=>o.rep===p.rep)===x);
+  for(let x=1;x<=len;x++){const d=D(YEAR,month,x),k=iso(d),ev=events(k),per=isPeriod(k),mine=health?[]:planned.filter(p=>p.date===k),pics=ev.filter(e=>e.ic).sort((a,b)=>(a.sec==="holiday")-(b.sec==="holiday")).map(e=>e.ic).concat(mine.map(p=>p.ic)),mark=pics.length>2?esc(pics[0])+"+"+(pics.length-1):esc(pics.join(""));inMonth.push(...ev);
     if(health){
       const m=t&&!isP?cellMark(t,k):{text:"",level:0,word:""},cls=[per?"period":isP&&next&&k>=next.from&&k<=next.to?"predict":"",k===iso(now())?"today":"",k===selDay?"sel":""].join(" ");
       const face=mood?chosen(t,hGet(k,t.id))[0]?.l||"":"";
@@ -1279,7 +1348,7 @@ cal(){
   +`<div class="card"><div class="cal">${g}</div></div>`
   +(S.plan.shade&&inShade?`<p class="hint">Amber is ${esc(S.plan.shade.label)}.</p>`:"")
   +panel
-  +(mineMonth.length&&!tabArrange?`<div class="card"><h2>From your plan<span class="count">${mineMonth.length}</span></h2>${mineMonth.map(p=>`<div class="line ${p.done?"on":""} ${picked&&p.date===selDay?"picked":""}"><span class="mark" aria-hidden="true">${esc(p.ic)}</span><span class="lbl"><span class="nm">${esc(p.text)}</span><em>${esc(fmt(parse(p.date),{weekday:"short",day:"numeric",month:"short"}))} · ${esc(p.sub)}</em></span></div>`).join("")}</div>`:"")
+  +(mineMonth.length&&!tabArrange?`<div class="card"><h2>From your plan<span class="count">${mineMonth.length}</span></h2>${mineMonth.map(p=>`<div class="line ${p.done?"on":""} ${picked&&p.date===selDay?"picked":""}"><span class="mark" aria-hidden="true">${esc(p.ic)}</span><span class="lbl"><span class="nm">${esc(p.text)}</span><em>${p.rep?"":esc(fmt(parse(p.date),{weekday:"short",day:"numeric",month:"short"}))+" · "}${esc(p.sub)}</em></span></div>`).join("")}</div>`:"")
   +`<div class="bar-row"><h3 class="group">Key dates</h3><span><button class="smallbtn" data-act="tarrange">${tabArrange?"Done":"Arrange"}</button> <button class="smallbtn" data-act="dateadd">+ Add date</button></span></div>`
   +(tabArrange?arrangeCard("Sections","",S.plan.dateSecs.map((s,x,l)=>`<div class="row"><span class="lbl">${esc(s.title)}</span>${arrows("ds",s.id,s.title,x,l.length)}</div>`).join("")):lists+listBox());
 },
@@ -1387,6 +1456,7 @@ function taskCard(){
   if(changesHow(f))h+=`<div class="hint">When should this change start?</div><div class="pick">${[["from","From a month I choose"],["all","The whole year"]].map(([v,l])=>chip("data-apply",v,l,f.apply===v)).join("")}</div>`
     +(f.apply==="from"?`<label class="hint" for="tk-month">Start from<select class="field" id="tk-month" data-tk="month">${Array.from({length:12},(_,x)=>`<option value="${x+1}" ${+f.month===x+1?"selected":""}>${fmt(D(YEAR,x+1,1),{month:"long"})}</option>`).join("")}</select></label><p class="hint">Earlier months stay as you did them. Starting from January is the same as the whole year.</p>`:`<p class="hint">Earlier ticks are counted the new way, so some past scores may go down.</p>`);
   if(f.freq==="days"||kind==="weekly")h+=`<div class="hint">${f.freq==="days"?"Which days":"Days to show on Daily (optional)"}</div><div class="pick">${[1,2,3,4,5,6,0].map(d=>chip("data-wd",d,DAY[d],f.days.includes(d))).join("")}</div>`;
+  if(kind!=="daily"||f.freq==="once")h+=calAsk("data-tcal",f.cal,f.freq==="once"?"Shows on its date.":kind==="weekly"?"Shows on the days chosen above.":"Shows on the day of the month above.");
   if(f.freq==="few")h+=inp("num","How many times a week","number","e.g. 3");
   else if(f.freq!=="every"){
     h+=`<div class="hint">How to tick it</div><div class="pick">${ticks.map(([v,l])=>chip("data-tick",v,l,tickNow===v)).join("")}</div>`;
@@ -1445,6 +1515,8 @@ function saveTask(){
   const dated=(kind==="monthly"?[f.due]:kind==="biweekly"?[f.due,f.due2]:[]).filter(v=>String(v??"").trim()).map(Number);
   if(dated.some(v=>!(Number.isInteger(v)&&v>=1&&v<=31)))return fail("The day of the month must be from 1 to 31.");
   const [due=0,due2=0]=[...new Set(dated)].sort((a,b)=>a-b);
+  if(f.cal&&kind==="weekly"&&!f.days.length)return fail("Choose a day to show it on Calendar.");
+  if(f.cal&&(kind==="monthly"||kind==="biweekly")&&!dated.length)return fail("Add a day of the month to show it on Calendar.");
   if(f.area==="new"&&!f.newcat.trim())return fail("Type the new category name.");
   const old=f.id?findTask(f.id):null,changed=changesHow(f),start=iso(D(YEAR,+f.month||1,1));
   const split=changed&&f.apply==="from"&&start>(old.i.from||iso(MIN)),before=old?{...old.i}:null;
@@ -1454,7 +1526,7 @@ function saveTask(){
   const had=x.check||[];
   x.check=[...String(f.checks||"").split(",").map(t=>t.trim().slice(0,80)).filter(Boolean).slice(0,20).map(t=>had.find(c=>!c.cycle&&c.text===t)||{id:uid(),text:t,cycle:""}),...had.filter(c=>c.cycle)];
   Object.assign(x,{label:name,ic:f.ic.trim().slice(0,12),note:f.note.trim(),goal:tick==="target"||tick==="limit"?n:0,limit:tick==="limit",warn,times:tick==="named"?times:[],
-    days:f.freq==="days"||kind==="weekly"?[...f.days]:[],pick:f.freq==="days",every,cal:f.freq==="every"&&!!f.cal,alt:f.freq==="alt"?f.start:"",on:f.freq==="once"?f.date:"",due,due2});
+    days:f.freq==="days"||kind==="weekly"?[...f.days]:[],pick:f.freq==="days",every,cal:(kind!=="daily"||f.freq==="every"||f.freq==="once")&&!!f.cal,alt:f.freq==="alt"?f.start:"",on:f.freq==="once"?f.date:"",due,due2});
   let areaId=f.area;
   if(areaId==="new"){const t=f.newcat.trim().slice(0,30),has=S.plan.areas.find(x=>x.name.toLowerCase()===t.toLowerCase());
     if(has)areaId=has.id;else{const made={id:uid(),name:t,ic:""};S.plan.areas.push(made);areaId=made.id}}
@@ -1586,6 +1658,7 @@ function arrangeCards(kind,title){
 }
 function move(kind,id,d){
   if(kind==="cat"){const l=S.plan.order,a=l.indexOf(id),b=a+d;if(a>=0&&l[b]){[l[a],l[b]]=[l[b],l[a]];save()}return}
+  if(kind==="every"){const l=everyShown().map(i=>i.id),a=l.indexOf(id),b=a+d;if(a>=0&&l[b]){[l[a],l[b]]=[l[b],l[a]];S.plan.everyOrder=[...l,...(S.plan.everyOrder||[]).filter(x=>!l.includes(x))];save()}return}
   if(kind==="tracker"){const l=S.plan.trackers,a=l.findIndex(t=>t.id===id),b=a+d;if(a>=0&&l[b]){[l[a],l[b]]=[l[b],l[a]];save()}return}
   const hit=g=>kind==="item"?g.items.some(i=>i.id===id):g.id===id,key=["daily","weekly","monthly","biweekly"].find(k=>S.plan[k].some(hit));if(!key)return;
   let list=S.plan[key],view=list.filter(g=>g.items.length||key==="daily");
@@ -1642,7 +1715,18 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest("button,[data-peak],[data-star]");if(!b)return;const q=b.dataset;
   if(q.star){document.getElementById("starinfo").textContent=q.star;return}
   message="";
-  if(!["del","ddel","tdel","gdel","grdel"].includes(q.act)&&!q.ldel)confirmKey="";
+  if(!["del","ddel","tdel","gdel","grdel","mdel"].includes(q.act)&&!q.ldel)confirmKey="";
+  if(q.act==="mnew"||q.medit){const m=q.medit?S.plan.memos.find(m=>m.id===q.medit):{};memoForm={id:m.id||"",kind:m.kind||"note",text:m.text||"",date:m.date||iso(day),cal:!!m.cal};render();if(!m.id)document.getElementById("mf-text").focus();return}
+  if(q.mkind&&memoForm){memoForm.kind=q.mkind;render();return}
+  if(q.mcal&&memoForm){memoForm.cal=q.mcal==="yes";render();return}
+  if(q.act==="mcancel"){memoForm=null;render();return}
+  if(q.act==="msave"&&memoForm){const f=memoForm,text=f.text.trim().slice(0,200);
+    if(!text||!f.date){const e=document.getElementById(text?"mf-date":"mf-text");e.focus();return}
+    let m=S.plan.memos.find(m=>m.id===f.id);if(!m){m={id:uid(),done:false,on:""};S.plan.memos.push(m)}
+    m.kind=f.kind;m.date=f.date;m.text=text;m.cal=!!f.cal;if(m.kind!=="todo"){m.done=false;m.on=""}
+    memoForm=null;save();render();return}
+  if(q.act==="mdel"&&memoForm){if(confirmKey!=="mdel"){confirmKey="mdel";b.textContent="Tap again to delete";return}S.plan.memos=S.plan.memos.filter(m=>m.id!==memoForm.id);memoForm=null;confirmKey="";save();render();return}
+  if(q.mtick){const m=S.plan.memos.find(m=>m.id===q.mtick);if(m){m.done=!m.done;m.on=m.done?iso(day):"";save();render()}return}
   if(q.tab||q.go){selDay="";dateForm=null}
   if(q.tab||q.go||q.day){noting=null;trackForm=null;goalForm=null}
   if(q.tab){listForm=null;adding=null;arranging=false;tabArrange=false;tabAdd=null;tab=q.tab;taskForm=null;addPick=false;setOpen="";groupForm=null;findText="";render();scrollTo(0,0);return}
@@ -1655,9 +1739,11 @@ document.addEventListener("click",async e=>{
   if(q.gc){const before=summits(),k="c:"+q.gc,v=Math.max(0,(+get(k)||0)+ +q.d);set(k,v);const a=allActions().find(x=>x.id===q.gc);set("at:"+q.gc,v>=a.target?get("at:"+q.gc)||iso(now()):0);render();celebrate(before);return}
   if(q.gv){goalsView=q.gv;tabArrange=false;goalForm=null;render();scrollTo(0,0);return}
   if(q.hm){habitMonth=Math.min(12,Math.max(1,habitMonth+ +q.hm));render();return}
-  if(q.hb!==undefined){habitOpen=q.hb;render();return}
   if(q.aim&&goalForm){goalForm.aim=q.aim;render();return}
   if(q.make&&goalForm){goalForm.make=q.make==="yes";render();return}
+  if(q.pickstep&&goalForm){const l=goalForm.picks,n=l.indexOf(q.pickstep);if(n<0)l.push(q.pickstep);else l.splice(n,1);render();return}
+  if(q.stepdel!==undefined&&goalForm){goalForm.typed.splice(+q.stepdel,1);render();return}
+  if(q.act==="stepadd"&&goalForm){typedStep();render();document.getElementById("gf-stepname")?.focus();return}
   if(q.gcal&&goalForm){goalForm.cal=q.gcal==="yes";render();return}
   if(q.gfreq&&goalForm){goalForm.freq=q.gfreq;render();return}
   if(q.habit&&goalForm){goalForm.habit=q.habit==="yes";render();return}
@@ -1693,14 +1779,16 @@ document.addEventListener("click",async e=>{
   else if(q.act==="addcancel")adding=null;
   else if(q.mv&&["wg","wi","mc","mi","gc","gg","ga","ds"].includes(q.mv))tabMove(q.mv,q.id,+q.d);
   else if(q.mv)move(q.mv,q.id,+q.d);
+  else if(q.exp)open[q.exp]=!open[q.exp];
   else if(q.ck)checkTick(q.ck,q.id,q.cid);
   else if(q.ckadd){checkAdd(q.ckadd,q.id,+q.once);return}
   else if(q.cknew){open["ck-"+q.cknew]=true;noting=null;render();document.getElementById("ci-"+q.cknew)?.focus();return}
   else if(q.ladd){listAdd(q.ladd);return}
-  else if(q.ltick){const x=S.plan.lists.flatMap(l=>l.items).find(x=>x.id===q.ltick);if(x){x.done=!x.done;save()}}
+  else if(q.ltick){const x=S.plan.lists.flatMap(l=>l.items).find(x=>x.id===q.ltick);if(x){x.done=!x.done;x.on=x.done?iso(now()):"";save()}}
   else if(q.lclear){const l=S.plan.lists.find(l=>l.id===q.lclear);if(l){l.items=l.items.filter(x=>!x.done);save()}}
   else if(q.ldel){if(confirmKey!=="ld"+q.ldel){confirmKey="ld"+q.ldel;b.textContent="Tap again to delete";return}S.plan.lists=S.plan.lists.filter(l=>l.id!==q.ldel);confirmKey="";save()}
-  else if(q.act==="lnew"||q.ledit){const l=q.ledit?S.plan.lists.find(l=>l.id===q.ledit):{};listForm={id:l.id||"",name:l.name||"",date:l.date||"",link:l.link||""};render();document.getElementById("listform").scrollIntoView({block:"nearest"});return}
+  else if(q.act==="lnew"||q.ledit){const l=q.ledit?S.plan.lists.find(l=>l.id===q.ledit):{};listForm={id:l.id||"",name:l.name||"",date:l.date||"",link:l.link||"",cal:!!l.cal};render();document.getElementById("listform").scrollIntoView({block:"nearest"});return}
+  else if(q.lcal&&listForm)listForm.cal=q.lcal==="yes";
   else if(q.act==="lsave")listSave();
   else if(q.act==="lcancel")listForm=null;
   else if(q.act==="tarrange"){tabArrange=!tabArrange;tabAdd=null}
@@ -1769,9 +1857,14 @@ document.addEventListener("input",goalInput);
 const listInput=e=>{const f=e.target.dataset.lf;if(listForm&&f)listForm[f]=e.target.value};
 document.addEventListener("input",listInput);document.addEventListener("change",listInput);
 document.addEventListener("keydown",e=>{const id=e.target.dataset?.li;if(id&&e.key==="Enter"){e.preventDefault();listAdd(id)}
-  const d=e.target.dataset||{};if(d.ckbox&&e.key==="Enter"){e.preventDefault();checkAdd(d.ckbox,d.id,0)}});
+  const d=e.target.dataset||{};if(d.gfield==="stepname"&&e.key==="Enter"){e.preventDefault();typedStep();render();document.getElementById("gf-stepname")?.focus();return}
+  if(d.ckbox&&e.key==="Enter"){e.preventDefault();checkAdd(d.ckbox,d.id,0)}});
 document.addEventListener("input",e=>{const who=e.target.dataset.iconfor,f=who&&iconForm(who);if(f){f.ic=e.target.value.trim();document.querySelectorAll(`.icons[data-for="${who}"] button`).forEach(x=>x.setAttribute("aria-pressed",x.dataset.icon===f.ic))}
   if(groupForm&&e.target.dataset.gr)groupForm.title=e.target.value});document.addEventListener("change",goalInput);
+document.addEventListener("change",e=>{const id=e.target.dataset?.ldate,x=id&&S.plan.lists.flatMap(l=>l.items).find(x=>x.id===id);if(x&&e.target.value){x.on=e.target.value;save();render()}});
+const memoInput=e=>{const f=e.target.dataset?.mf;if(memoForm&&f)memoForm[f]=e.target.value};
+document.addEventListener("input",memoInput);document.addEventListener("change",memoInput);
+document.addEventListener("change",e=>{if(e.target.dataset?.hbsel!==undefined){habitOpen=e.target.value;render()}});
 document.addEventListener("change",async e=>{
   trackInput(e);
   if(e.target.dataset.amt){const k="amt:"+e.target.dataset.amt,v=e.target.value.trim();if(v===""||!(+v>=0))delete S.ticks[k];else S.ticks[k]=+v;save();render();return}
