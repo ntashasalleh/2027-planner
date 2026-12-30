@@ -103,6 +103,7 @@ h3.group:has(+.sticky){margin:18px 4px 12px}
 .daycard .row{min-height:40px;padding-top:4px;padding-bottom:4px;font-size:14px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px 10px;border-top:1px solid var(--line)}
 .pills button{min-height:34px;padding:0 14px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600}
+.tickall{display:flex;justify-content:flex-end;gap:8px;padding:8px 14px 10px;border-top:1px solid var(--line)}
 .smallbtn{min-height:34px;padding:0 14px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600;white-space:nowrap}
 .group{margin:0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .weekly>.group{margin:18px 4px 10px;color:var(--week)}
@@ -135,13 +136,14 @@ h3.group:has(+.sticky){margin:18px 4px 12px}
 .hb[aria-expanded="true"]{background:var(--soft)}
 .hbc{border:1px solid var(--line);border-radius:12px;overflow:hidden}.hbc:last-of-type{margin-bottom:10px}
 .habits{padding-top:2px}
-.donehead{padding:10px 14px 2px;font-size:12px;color:var(--mute)}.donerow{display:flex;align-items:center}.donerow .row{flex:1;min-width:0;background:none}
+.donehead{padding:10px 14px 2px;font-size:12px;color:var(--mute)}.donerow{display:flex;align-items:center}.donerow{border-top:1px solid var(--line)}.donerow .row{flex:1;min-width:0;background:none;border-top:0}
 .doneon{position:relative;flex:none;margin-right:14px;padding:6px 10px;border-radius:999px;background:var(--soft);font-size:12px}.doneon input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .memoadd{display:flex;justify-content:flex-end;margin:0 0 8px}
 .memos{padding:2px 0}.memo{display:flex;align-items:center;gap:10px;padding:0 14px;min-height:42px}.memo+.memo{border-top:1px solid var(--line)}
 .memo .mic,.memo .mtick{flex:none;width:24px;text-align:center}.mtick i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);font-style:normal;font-size:13px;color:transparent}
 .mtick[aria-pressed="true"] i{background:var(--done);border-color:var(--done);color:var(--card)}.mtext{flex:1;min-width:0;text-align:left;padding:9px 0;font-size:14px;overflow-wrap:anywhere}
 .memo.m-rem{background:var(--soft)}.memo.done .mtext{color:var(--mute);text-decoration:line-through}
+.daylists .linfo{display:inline;margin-left:6px}
 .hsel{padding:10px 14px 6px}.hsel select{width:100%;margin:0}
 .card .insights{margin:4px 0 0!important;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}.insights summary{padding:12px 14px;font-size:13px;color:var(--mute)}
 .hbx{padding:4px 14px 10px}.hbx h4{margin:8px 0 6px;font-size:13px}.hbx p{margin:6px 0 0;font-size:12px;color:var(--mute)}
@@ -262,7 +264,7 @@ nav button[aria-current]{color:var(--accent);font-weight:700}
 "use strict";
 const KEY="planner2027v2",YEAR=2027;
 /* Sections for key dates. The first two always exist. */
-const dateSecs=list=>{const fixed=[{id:"holiday",title:"Public holidays"},{id:"other",title:"Other plans"}];const out=list.filter((x,n)=>x.id&&x.title&&list.findIndex(o=>o.id===x.id)===n).map(x=>fixed.find(f=>f.id===x.id)||x);return fixed.filter(f=>!out.some(x=>x.id===f.id)).concat(out)};
+const dateSecs=(list,gone=[])=>{const fixed=[{id:"holiday",title:"Public holidays"},{id:"other",title:"Other plans"}];const out=list.filter((x,n)=>x.id&&x.title&&list.findIndex(o=>o.id===x.id)===n);return fixed.filter(f=>!gone.includes(f.id)&&!out.some(x=>x.id===f.id)).concat(out)};
 const uid=()=>"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 
@@ -337,11 +339,14 @@ function setAreas(out,list){
 function clean(p){
   const s=(v,n=200)=>String(v??"").slice(0,n),num=v=>Math.max(0,Math.min(999,Math.floor(+v)||0)),arr=v=>Array.isArray(v)?v:[];
   const item=x=>({id:s(x.id)||uid(),warn:num(x.warn),due:Math.min(31,Math.max(0,Math.floor(num(x.due)))),due2:Math.min(31,Math.max(0,Math.floor(num(x.due2)))),from:/^\d{4}-\d\d-\d\d$/.test(x.from)?x.from:"",till:/^\d{4}-\d\d-\d\d$/.test(x.till)?x.till:"",once:!!x.once,prev:arr(x.prev).map(v=>s(v)).filter(Boolean),area:s(x.area,40),ic:s(x.ic,12),label:s(x.label),note:s(x.note),goal:num(x.goal),limit:!!x.limit,days:arr(x.days).map(num).filter(d=>d<7),rotate:arr(x.rotate).map(v=>s(v,40)),on:s(x.on,10),alt:/^\d{4}-\d\d-\d\d$/.test(x.alt)?x.alt:"",pick:!!x.pick,cal:!!x.cal,check:arr(x.check).map(c=>({id:s(c.id)||uid(),text:s(c.text,80),cycle:s(c.cycle,20)})).filter(c=>c.text).slice(0,60),every:Math.min(99,Math.max(0,Math.floor(num(x.every)))),eunit:["d","w","m"].includes(x.eunit)?x.eunit:"w",times:arr(x.times).map(v=>s(v,12).trim()).filter(Boolean).slice(0,8)});
+  const event=e=>({id:s(e.id)||uid(),date:s(e.date,10),text:s(e.text),sec:s(e.sec)||"other",ic:s(e.ic,12),where:["both","kl","sel"].includes(e.where)?e.where:""}),dated_=e=>/^\d{4}-\d\d-\d\d$/.test(e.date);
   const groups=v=>arr(v).map(g=>({id:s(g.id)||uid(),title:s(g.title),ic:s(g.ic,12),items:arr(g.items).map(item)}));
   if(!p||!Array.isArray(p.daily)||!Array.isArray(p.weekly))throw new Error("bad");
   const out={layout:2,daily:groups(p.daily),weekly:groups(p.weekly),biweekly:groups(p.biweekly),monthly:groups(p.monthly),
-    events:arr(p.events).map(e=>({id:s(e.id)||uid(),date:s(e.date,10),text:s(e.text),sec:s(e.sec)||"other",ic:s(e.ic,12),where:["both","kl","sel"].includes(e.where)?e.where:""})).filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date)),
-    dateSecs:dateSecs(arr(p.dateSecs).map(x=>({id:s(x.id),title:s(x.title,40)}))),
+    events:arr(p.events).map(event).filter(dated_),
+    holBackup:arr(p.holBackup).map(event).filter(dated_),
+    noSecs:arr(p.noSecs).filter(v=>v==="holiday"||v==="other"),
+    dateSecs:dateSecs(arr(p.dateSecs).map(x=>({id:s(x.id),title:s(x.title,40)})),arr(p.noSecs)),
     trackers:trackers(p.trackers),
     order:catOrder(p.order),everyOrder:arr(p.everyOrder).map(v=>s(v)).filter(Boolean),
     memos:arr(p.memos).map(m=>({id:s(m.id)||uid(),kind:["note","rem","todo"].includes(m.kind)?m.kind:"note",date:/^\d{4}-\d\d-\d\d$/.test(m.date)?m.date:"",text:s(m.text,200),cal:!!m.cal,done:!!m.done,on:m.done&&/^\d{4}-\d\d-\d\d$/.test(m.on)?m.on:""})).filter(m=>m.text&&m.date),
@@ -518,7 +523,9 @@ function memoBox(k){
   const line=m=>memoForm&&memoForm.id===m.id?memoCard():`<div class="memo m-${m.kind}${m.done?" done":""}">${m.kind==="todo"
       ?`<button class="mtick" data-mtick="${esc(m.id)}" aria-pressed="${m.done}" aria-label="Done: ${esc(m.text)}"><i>✓</i></button>`
       :`<span class="mic" aria-hidden="true">${MEMO[m.kind][1]}</span>`}<button class="mtext" data-medit="${esc(m.id)}" aria-label="Edit: ${esc(m.text)}">${esc(m.text)}</button></div>`;
+  const due=(S.plan.lists||[]).filter(x=>listDay(x)===k);
   return (l.length?`<div class="card memos">${l.map(line).join("")}</div>`:"")
+    +(due.length?`<div class="card daylists">${due.map(x=>listOne(x,true)).join("")}</div>`:"")
     +(memoForm&&!memoForm.id?`<div class="card">${memoCard()}</div>`:`<div class="memoadd"><button class="smallbtn" data-act="mnew">+ Note</button></div>`);
 }
 /* To-do lists such as groceries, kept under Calendar. A date and a link to a category, daily section or goal are optional.
@@ -528,14 +535,23 @@ const listIcon=l=>/grocer|shop|market|buy/i.test(l.name)?"🛒":"📝";
 const linkGroups=()=>[["Categories",[...S.plan.areas.map(x=>["area:"+x.id,x.name]),...S.plan.cats.filter(c=>!S.plan.areas.some(x=>x.name===c.name)).map(c=>["cat:"+c.id,c.name])]],
   ["Daily sections",S.plan.daily.map(g=>["sec:"+g.id,g.title])],["Goals",S.plan.cats.flatMap(c=>c.goals.map(g=>["goal:"+g.id,g.name]))]];
 const linkName=v=>linkGroups().flatMap(g=>g[1]).find(x=>x[0]===v)?.[1]||"";
+let itemForm=null,secForm=null;
 function listRow(x){
+  if(itemForm&&itemForm.id===x.id)return `<div class="pad notebox"><input class="field" id="it-text" data-it="text" maxlength="80" value="${esc(itemForm.text)}" aria-label="Item"><button class="btn main" data-act="isave">Save</button><button class="btn" data-act="icancel">Cancel</button><button class="btn bad" data-act="idel">Delete item</button></div>`;
+  const pen=`<button class="pen" data-iedit="${esc(x.id)}" aria-label="Edit ${esc(x.text)}">✎</button>`;
   const tickIt=`<button class="row ${x.done?"on":""}" data-ltick="${esc(x.id)}" aria-pressed="${x.done}"><span class="box">✓</span><span class="lbl"><span class="nm">${esc(x.text)}</span></span></button>`;
-  return x.done?`<div class="donerow">${tickIt}<label class="doneon">${x.on?esc(fmt(parse(x.on),{day:"numeric",month:"short"})):"Add date"}<input type="date" data-ldate="${esc(x.id)}" value="${esc(x.on||"")}" aria-label="Date done: ${esc(x.text)}"></label></div>`:tickIt;
+  return x.done?`<div class="donerow">${tickIt}<label class="doneon">${x.on?esc(fmt(parse(x.on),{day:"numeric",month:"short"})):"Add date"}<input type="date" data-ldate="${esc(x.id)}" value="${esc(x.on||"")}" aria-label="Date done: ${esc(x.text)}"></label>${pen}</div>`:`<div class="donerow">${tickIt}${pen}</div>`;
 }
-function listOne(l){
+/* A dated list shows on Daily on its date, and moves along with today until everything on it is ticked. */
+function listDay(l){
+  if(!l.date)return "";
+  if(l.items.length&&l.items.every(x=>x.done))return l.items.reduce((a,x)=>x.on>a?x.on:a,l.date);
+  const t=iso(now());return l.items.length&&l.date<t?t:l.date;
+}
+function listOne(l,daily){
   const id="list-"+l.id,n=l.items.filter(x=>x.done).length,info=[l.date?fmt(parse(l.date),{weekday:"short",day:"numeric",month:"short"}):"",linkName(l.link)].filter(Boolean).join(" · ");
   if(listForm&&listForm.id===l.id)return listCard();
-  return `<details data-n="${esc(id)}" ${open[id]?"open":""}><summary><span><span class="ico" aria-hidden="true">${listIcon(l)}</span>${esc(l.name)}${info?`<em class="linfo">${esc(info)}</em>`:""}</span><span class="count">${n} of ${l.items.length}</span></summary>${l.items.filter(x=>!x.done).map(listRow).join("")}<div class="addline"><input class="field" id="li-${esc(l.id)}" data-li="${esc(l.id)}" maxlength="80" placeholder="Add item" aria-label="New item for ${esc(l.name)}" autocomplete="off"><button class="smallbtn" data-ladd="${esc(l.id)}">Add</button></div>${n?`<div class="donehead">Done</div>${l.items.filter(x=>x.done).sort((a,b)=>(b.on||"").localeCompare(a.on||"")).map(listRow).join("")}`:""}<div class="pills">${n?`<button data-lclear="${esc(l.id)}">Clear ticked</button>`:""}<button data-ledit="${esc(l.id)}">✎ Edit list</button><button data-ldel="${esc(l.id)}">${confirmKey==="ld"+l.id?"Tap again to delete":"Delete list"}</button></div></details>`;
+  return `<details data-n="${esc(id)}" ${(daily===true?open[id]!==false:open[id])?"open":""}><summary><span><span class="ico" aria-hidden="true">${listIcon(l)}</span>${esc(l.name)}${info?`<em class="linfo">${esc(info)}</em>`:""}</span><span class="count">${n} of ${l.items.length}</span></summary>${l.items.filter(x=>!x.done).map(listRow).join("")}<div class="addline"><input class="field" id="li-${esc(l.id)}" data-li="${esc(l.id)}" maxlength="80" placeholder="Add item" aria-label="New item for ${esc(l.name)}" autocomplete="off"><button class="smallbtn" data-ladd="${esc(l.id)}">Add</button></div>${n?`<div class="donehead">Done</div>${l.items.filter(x=>x.done).sort((a,b)=>(b.on||"").localeCompare(a.on||"")).map(listRow).join("")}`:""}<div class="pills">${n?`<button data-lclear="${esc(l.id)}">Clear ticked</button>`:""}<button data-ledit="${esc(l.id)}">✎ Edit list</button><button data-ldel="${esc(l.id)}">${confirmKey==="ld"+l.id?"Tap again to delete":"Delete list"}</button></div></details>`;
 }
 function listCard(){
   const f=listForm;
@@ -623,7 +639,7 @@ const icon=(t,ic)=>`<span class="ico" aria-hidden="true">${esc(iconOf(t,ic))}</s
 const groupIc=id=>[...S.plan.daily,...S.plan.weekly].find(g=>g.id===id)?.ic;
 function section(id,title,p,items,first,label,footer=""){
   const real=items.filter(i=>!i.limit),n=real.filter(i=>done(p,i)).length,o=id in open?open[id]:first;
-  return `<details data-n="${esc(id)}" ${o?"open":""}><summary><span>${p==="g:"?"":icon(title,groupIc(id))}${esc(title)}</span><span class="count">${n}/${real.length}</span></summary>${rows(p,items,label)}${footer}</details>`;}
+  return `<details data-n="${esc(id)}" ${o?"open":""}><summary><span>${p==="g:"?"":icon(title,groupIc(id))}${esc(title)}</span><span class="count">${n}/${real.length}</span></summary>${rows(p,items,label)}${footer}${p==="g:"?"":tickAllButton(id,p,items)}</details>`;}
 const head=(t,sub,arrows)=>`<header>${arrows?'<button class="nav" data-go="-1" aria-label="Previous">‹</button>':""}<h1>${esc(t)}<small>${esc(sub)}</small></h1>${arrows?'<button class="nav" data-go="1" aria-label="Next">›</button>':""}</header>`;
 const count=(p,items)=>{const r=items.filter(i=>!i.limit);return [r.filter(i=>done(p,i)).length,r.length]};
 
@@ -650,10 +666,10 @@ function monthBox(){
   /* Like "On Friday" for weekly items: tasks set for this day of the month get their own box. */
   const n=day.getDate(),today_=i=>dueDays(i,m).includes(n),due=once.filter(today_),rest=once.filter(i=>!due.includes(i)),due2=bi.filter(today_),rest2=bi.filter(i=>!due2.includes(i));
   const nth=n+(n%10===1&&n!==11?"st":n%10===2&&n!==12?"nd":n%10===3&&n!==13?"rd":"th");
-  return `<div class="monthly"><h3 class="group">Monthly items</h3>${due.length||due2.length?`<div class="card"><h2><span><span class="ico" aria-hidden="true">📌</span>On the ${nth}</span></h2>${due.map(i=>row(p,i)).join("")}${due2.map(i=>biRow(p,i,m)).join("")}</div>`:""}${rest.length?fold("thismonth","This month",count(p,rest),rest.map(i=>row(p,i)).join(""),false):""}${rest2.length?fold("twicemonth","Twice a month",[rest2.filter(i=>biVal(p,i)>=biNeed(i)).length,rest2.length],rest2.map(i=>biRow(p,i,m)).join(""),false):""}</div>`;}
+  return `<div class="monthly"><h3 class="group">Monthly items</h3>${due.length||due2.length?`<div class="card"><h2><span><span class="ico" aria-hidden="true">📌</span>On the ${nth}</span></h2>${due.map(i=>row(p,i)).join("")}${due2.map(i=>biRow(p,i,m)).join("")}${tickAllButton("onnth"+n,p,[...due,...due2],{nth:{m,n}})}</div>`:""}${rest.length?fold("thismonth","This month",count(p,rest),rest.map(i=>row(p,i)).join("")+tickAllButton("thismonth",p,rest),false):""}${rest2.length?fold("twicemonth","Twice a month",[rest2.filter(i=>biVal(p,i)>=biNeed(i)).length,rest2.length],rest2.map(i=>biRow(p,i,m)).join("")+tickAllButton("twicemonth",p,rest2),false):""}</div>`;}
 function weekBox(){
   const weekly=inPeriod("weekly",wk()),due=weekly.filter(i=>twins(weekly,i).some(x=>x.days.includes(day.getDay()))),rest=weekly.filter(i=>!due.includes(i));
-  const boxes=(due.length?`<div class="card"><h2><span><span class="ico" aria-hidden="true">📌</span>On ${fmt(day,{weekday:"long"})}</span></h2>${rows(wk(),due)}</div>`:"")+(rest.length?section("thisweek","This week",wk(),rest,false):"");
+  const boxes=(due.length?`<div class="card"><h2><span><span class="ico" aria-hidden="true">📌</span>On ${fmt(day,{weekday:"long"})}</span></h2>${rows(wk(),due)}${tickAllButton("onday"+day.getDay(),wk(),due,{dow:day.getDay()})}</div>`:"")+(rest.length?section("thisweek","This week",wk(),rest,false):"");
   return boxes?`<div class="weekly"><h3 class="group">Weekly items</h3>${boxes}</div>`:""}
 
 /* One plot per monthly task: a bud until it is done, then a flower. */
@@ -813,12 +829,17 @@ function dayPanel(){
   const list=events(selDay);
   return `<div class="card daycard"><h2>${esc(fmt(parse(selDay),{weekday:"long",day:"numeric",month:"long"}))}<button class="link" data-day="${selDay}">Open day ›</button></h2>${list.map(e=>dateRow(e)).join("")||'<div class="pad hint">No dates on this day.</div>'}</div>`;
 }
+function secTools(sec){
+  if(secForm&&secForm.id===sec.id)return `<div class="pad notebox"><input class="field" id="sf-title" data-sf="title" maxlength="40" value="${esc(secForm.title)}" aria-label="Section name"><button class="btn main" data-act="secsave">Save</button><button class="btn" data-act="seccancel">Cancel</button></div>`;
+  const n=S.plan.events.filter(e=>e.sec===sec.id).length;
+  return `<div class="pills"><button data-secedit="${esc(sec.id)}">✎ Rename</button><button data-secdel="${esc(sec.id)}">${confirmKey==="sd"+sec.id?"Tap again to delete"+(n?" it and "+plural(n,"date"):""):"Delete section"}</button></div>`;
+}
 function dateCard(){
   const d=dateForm,opt=(v,t,sel)=>`<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(t)}</option>`;
   return `<div class="card" id="dateform"><h2>${d.id?"Edit date":"New date"}</h2><div class="pad">
   <label class="hint" for="d-text">What is it?<input class="field" id="d-text" data-df="text" value="${esc(d.text)}"></label>
   <label class="hint" for="d-date">Date<input class="field" type="date" id="d-date" data-df="date" value="${esc(d.date)}"></label>
-  <label class="hint" for="d-sec">Section<select class="field" id="d-sec" data-df="sec">${S.plan.dateSecs.map(x=>opt(x.id,x.title,d.sec)).join("")}</select></label>
+  <label class="hint" for="d-sec">Section<select class="field" id="d-sec" data-df="sec">${(S.plan.dateSecs.length?S.plan.dateSecs:[{id:"other",title:"Other plans"}]).map(x=>opt(x.id,x.title,d.sec)).join("")}</select></label>
   <label class="hint" for="d-new">Or make a new section (optional)<input class="field" id="d-new" data-df="newSec" value="${esc(d.newSec)}" placeholder="e.g. Birthdays"></label>
   <label class="hint" for="d-where">Which area? (for holidays)<select class="field" id="d-where" data-df="where">${opt("","Not a holiday / not needed",d.where)}${Object.entries(WHERE).map(([v,t])=>opt(v,t,d.where)).join("")}</select></label>
   ${picker("df",d.ic,ICONS_PICK)}
@@ -830,6 +851,7 @@ function saveDate(){
   if(!/^\d{4}-\d\d-\d\d$/.test(d.date)){message="Choose a date first.";return false}
   let sec=d.sec;const title=d.newSec.trim().slice(0,40);
   if(title){const old=S.plan.dateSecs.find(x=>x.title.toLowerCase()===title.toLowerCase());sec=old?old.id:uid();if(!old)S.plan.dateSecs.push({id:sec,title})}
+  if(!S.plan.dateSecs.some(x=>x.id===sec)){sec="other";S.plan.dateSecs.push({id:sec,title:"Other plans"});S.plan.noSecs=(S.plan.noSecs||[]).filter(x=>x!==sec)}
   let e=S.plan.events.find(x=>x.id===d.id);if(!e){e={id:uid()};S.plan.events.push(e)}
   Object.assign(e,{text,date:d.date,sec,ic:d.ic,where:d.where});
   S.plan.events.sort((a,b)=>a.date.localeCompare(b.date));
@@ -1312,13 +1334,13 @@ week(){
     return `<div class="line ${v?"on":""}"><span class="mark" aria-label="${v?"Done":"Not done"}">${v?"✓":"○"}</span><span class="lbl">${name}${extra}</span></div>`};
   const lists=S.plan.weekly.map(w=>({...w,items:w.items.filter(i=>live(i,periodDate(wk())))})).map((g,gi)=>{if(!g.items.length)return "";
     const [x,y]=count(wk(),g.items),id="wk-"+g.id;
-    return `<details class="hue" style="--c:var(${["--week","--petal1","--accent","--petal3","--month","--mark"][gi%6]})" data-n="${esc(id)}" ${open[id]?"open":""}><summary><span>${icon(g.title,g.ic)}${esc(g.title)}</span><span class="count">${y?`${x} of ${y}`:""}</span></summary>${g.items.map(i=>line(i,twins(g.items,i))).join("")}</details>`}).join("");
+    return `<details class="hue" style="--c:var(${["--week","--petal1","--accent","--petal3","--month","--mark"][gi%6]})" data-n="${esc(id)}" ${open[id]?"open":""}><summary><span>${icon(g.title,g.ic)}${esc(g.title)}</span><span class="count">${y?`${x} of ${y}`:""}</span></summary>${g.items.map(i=>line(i,twins(g.items,i))).join("")}${tickAllButton(id,wk(),g.items)}</details>`}).join("");
   return head("Week",fmt(a,{day:"numeric",month:"short"})+" – "+fmt(add(a,6),{day:"numeric",month:"short"}),true)
   +`<div class="hero wk"><div class="cap"><div class="ring" style="background:conic-gradient(#fac775 ${p}%,#6b2510 0)"><b>${p}%</b></div><small>of week done</small></div><div class="cap wide">${chart}<small>ticks each day</small></div></div>`
   +arrangeButton()
   +(tabArrange?weekShown().map(({g,items},x,l)=>{const heads=weekHeads(items);
       return arrangeCard(g.title,l.length>1?arrows("wg",g.id,g.title,x,l.length):"",heads.map((i,y)=>arrangeRow(i,"wi",y,heads.length)).join(""))}).join("")
-    :lists+tabAddBox()+'<p class="hint">Tap a section to open it. Tick these on the Daily tab, under Weekly items.</p>');
+    :lists+tabAddBox()+'<p class="hint">Tap a section to open it. To tick one at a time, use the Daily tab, under Weekly items.</p>');
 },
 month(){
   const once=inPeriod("monthly",mk()),bi=inPeriod("biweekly",mk()),[n,t]=monthCount(mk());
@@ -1331,14 +1353,14 @@ month(){
   const shown=monthLists(mk());
   const lists=shown.map(({a,hue,set})=>{
     const real=set.filter(o=>!o.i.limit),did=real.filter(o=>o.twice?biVal(mk(),o.i)>=biNeed(o.i):done(mk(),o.i)).length,id="mo-"+a.id;
-    return `<details class="hue" style="--c:var(${["--week","--petal1","--accent","--petal3","--month","--mark"][hue%6]})" data-n="${esc(id)}" ${open[id]?"open":""}><summary><span><span class="ico" aria-hidden="true">${esc(a.ic||"🔹")}</span>${esc(a.name)}</span><span class="count">${did} of ${real.length}</span></summary>${set.map(o=>line(o.i,o.twice)).join("")}</details>`}).join("");
+    return `<details class="hue" style="--c:var(${["--week","--petal1","--accent","--petal3","--month","--mark"][hue%6]})" data-n="${esc(id)}" ${open[id]?"open":""}><summary><span><span class="ico" aria-hidden="true">${esc(a.ic||"🔹")}</span>${esc(a.name)}</span><span class="count">${did} of ${real.length}</span></summary>${set.map(o=>line(o.i,o.twice)).join("")}${tickAllButton(id,mk(),set.map(o=>o.i))}</details>`}).join("");
   const arranging_=shown.map(({a,set},x)=>arrangeCard(a.name,shown.length>1?arrows("mc",a.id,a.name,x,shown.length):"",set.map((o,y)=>arrangeRow(o.i,"mi",y,set.length)).join(""))).join("");
   return head(fmt(D(YEAR,month,1),{month:"long"}),"Monthly and twice a month",true)
   +garden(n,t)
   +arrangeButton()
   +(tabArrange?arranging_:lists+tabAddBox())
   +`<div class="notesbar">${stickies(mk())}</div>`
-  +(tabArrange?"":'<p class="hint">Tap a section to open it. Tick these on the Daily tab, under Monthly items.</p>');
+  +(tabArrange?"":'<p class="hint">Tap a section to open it. To tick one at a time, use the Daily tab, under Monthly items.</p>');
 },
 cal(){
   const f=D(YEAR,month,1),len=D(YEAR,month+1,0).getDate(),inMonth=[],next=forecast();
@@ -1364,7 +1386,8 @@ cal(){
   }
   const panel=dateForm?dateCard():picked?dayPanel():"";
   const lists=S.plan.dateSecs.map((sec,si)=>{const list=inMonth.filter(e=>e.sec===sec.id),id="dates-"+sec.id,first=sec.id==="holiday";
-    return `<details class="hue" style="--c:var(${first?"--bad":["--week","--petal1","--petal2","--accent","--petal3","--mark"][S.plan.dateSecs.filter((o,x)=>x<si&&o.id!=="holiday").length%6]})" data-n="${esc(id)}" ${(id in open?open[id]:first)?"open":""}><summary><span><span class="ico" aria-hidden="true">${first?"🎆":sec.id==="other"?"📌":"🗂️"}</span>${esc(sec.title)}</span><span class="count">${list.length}</span></summary>${list.map(e=>dateRow(e,true)).join("")||(first?nextHoliday(iso(D(YEAR,month,len))):'<div class="pad hint">Nothing this month.</div>')}</details>`}).join("");
+    return `<details class="hue" style="--c:var(${first?"--bad":["--week","--petal1","--petal2","--accent","--petal3","--mark"][S.plan.dateSecs.filter((o,x)=>x<si&&o.id!=="holiday").length%6]})" data-n="${esc(id)}" ${(id in open?open[id]:first)?"open":""}><summary><span><span class="ico" aria-hidden="true">${first?"🎆":sec.id==="other"?"📌":"🗂️"}</span>${esc(sec.title)}</span><span class="count">${list.length}</span></summary>${list.map(e=>dateRow(e,true)).join("")||(first?nextHoliday(iso(D(YEAR,month,len))):'<div class="pad hint">Nothing this month.</div>')}${secTools(sec)}</details>`}).join("")
+    +(S.plan.holBackup?.length&&!S.plan.dateSecs.some(x=>x.id==="holiday")?'<div class="pills" style="border:0"><button data-act="secback">Bring back Public holidays</button></div>':"");
   return top
   +`<div class="card"><div class="cal">${g}</div></div>`
   +(S.plan.shade&&inShade?`<p class="hint">Amber is ${esc(S.plan.shade.label)}.</p>`:"")
@@ -1726,6 +1749,60 @@ function logWeekly(key,delta){
   const d=get(k(iso(day)))?iso(day):[...week].reverse().find(x=>get(k(x)));
   if(d)set(k(d),get(k(d))-1);
 }
+/* "Tick all" ticks what is left in one section. It remembers each thing it changed, so Undo takes back only those.
+   Limits are never ticked. Every few… tasks are not offered it, as a wrong tick moves their next date. */
+let tickAlls={},tickUndo={};
+/* The "On Friday" box ticks only Friday's part, and "On the 1st" only what is due by that date. */
+const biTarget=(i,nth)=>{if(!nth)return biNeed(i);const x=dueDays(i,nth.m).indexOf(nth.n);return Math.min(biNeed(i),(x<0?1:x+1)*(i.goal||1))};
+const tickLeft=(p,i,at={})=>{if(i.limit||i.every)return false;
+  if(all(S.plan.biweekly).includes(i))return biVal(p,i)<biTarget(i,at.nth);
+  if(at.dow===undefined||done(p,i))return !done(p,i);
+  if(dayPick(p,i))return i.days.includes(at.dow)&&!get(p+i.id+":d"+at.dow);
+  return !i.days.length||i.days.includes(at.dow);
+};
+function tickAllButton(id,p,items,at={}){
+  const uid_=id+"|"+p,left=items.filter(i=>tickLeft(p,i,at));tickAlls[uid_]={p,items,at};
+  const u=tickUndo[uid_];
+  if(u&&Object.keys(u).some(k=>String(get(k))===String(u[k][1])))return `<div class="tickall">${left.length?`<button class="smallbtn" data-tickall="${esc(uid_)}">✓ Tick all</button>`:""}<button class="smallbtn" data-tickundo="${esc(uid_)}">Undo</button></div>`;
+  return left.length?`<div class="tickall"><button class="smallbtn" data-tickall="${esc(uid_)}">✓ Tick all</button></div>`:"";
+}
+function tickOne(p,i,at){
+  const k=p+i.id,bi=all(S.plan.biweekly).includes(i),month_=p[0]==="m",
+    /* A done date is only kept when the day in view is in that month. */
+    mark=(delta,total)=>{if(month_&&(day.getMonth()+1===+p.slice(1,-1)||delta<0))stamp(p,i.id,delta,total)},
+    ticks=()=>checksFor(p,i).forEach(x=>set(ckKey(p,i,x),1));
+  ticks();
+  if(bi){
+    const a=p+"h1:"+i.id,b=p+"h2:"+i.id,g=i.goal||1;
+    if(i.times?.length){[a,b].forEach(key=>{if(!get(key)){i.times.forEach((_,x)=>set(key+":"+x,1));set(key,1);mark(1,(+get(a)||0)+(+get(b)||0))}})}
+    else while(biVal(p,i)<biTarget(i,at.nth)){const x=+get(a)||0;if(x<g)set(a,x+1);else set(b,(+get(b)||0)+1);mark(1,biVal(p,i))}
+    return;
+  }
+  if(dayPick(p,i)){
+    const need_=Math.min(i.goal||i.days.length,i.days.length),on=()=>i.days.filter(d=>get(k+":d"+d)).length,was=get(k);
+    for(const d of at.dow===undefined?weekOrder(i.days):[at.dow]){if(on()>=need_)break;set(k+":d"+d,1)}
+    const n=on();if(n!==was){set(k,n);logWeekly(k,1);for(let x=1;x<n-was;x++)logWeekly(k,1)}
+    return;
+  }
+  if(i.times?.length){i.times.forEach((_,x)=>{if(!slotOn(k,x))set(k+":"+x,1)});if(!get(k)){set(k,1);logWeekly(k,1);mark(1,1)}return}
+  if(i.goal){const was=+get(k)||0;set(k,i.goal);for(let x=was;x<i.goal;x++){logWeekly(k,1);mark(1,x+1)}return}
+  set(k,1);logWeekly(k,1);mark(1,1);
+}
+function tickAll(id){
+  const t=tickAlls[id];if(!t)return;const before={...S.ticks};
+  t.items.filter(i=>tickLeft(t.p,i,t.at)).forEach(i=>tickOne(t.p,i,t.at));
+  const u=tickUndo[id]||{};
+  new Set([...Object.keys(before),...Object.keys(S.ticks)]).forEach(k=>{const a=before[k]||0,b=get(k);if(a!==b)u[k]=[k in u?u[k][0]:a,b]});
+  tickUndo[id]=u;
+}
+/* Anything changed by hand since is left as it is. A day's count in the week chart is taken back by the same amount. */
+function undoAll(id){
+  const u=tickUndo[id];if(!u)return;
+  Object.entries(u).forEach(([k,[a,b]])=>{
+    if(k.startsWith("l:"))set(k,Math.max(0,(+get(k)||0)-(b-a)));
+    else if(String(get(k))===String(b))set(k,a)});
+  delete tickUndo[id];
+}
 const backupText=()=>JSON.stringify(S);
 async function backup(){
   const name="planner-backup-"+iso(now())+".json",file=new File([backupText()],name,{type:"application/json"});
@@ -1738,7 +1815,7 @@ function offer(text){
   if(pending&&!S.plan)restore();
   render();scrollTo(0,0);
 }
-function restore(){S={plan:pending.plan,ticks:pending.ticks||S.ticks};pending=null;taskForm=null;goalForm=null;save();message="Loaded."}
+function restore(){tickUndo={};S={plan:pending.plan,ticks:pending.ticks||S.ticks};pending=null;taskForm=null;goalForm=null;save();message="Loaded."}
 
 const TABS=[["today","☀","Daily"],["week","↻","Week"],["month","☾","Month"],["cal","▦","Calendar"],["goals","★","Goals"],["edit","⚙","Settings"]];
 const welcome=()=>head("Welcome","Set up your planner on this phone")+`<div class="card"><div class="pad" style="padding-top:14px">
@@ -1767,7 +1844,23 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest("button,[data-peak],[data-star]");if(!b)return;const q=b.dataset;
   if(q.star){document.getElementById("starinfo").textContent=q.star;return}
   message="";
-  if(!["del","ddel","tdel","gdel","grdel","mdel"].includes(q.act)&&!q.ldel)confirmKey="";
+  if(!["del","ddel","tdel","gdel","grdel","mdel"].includes(q.act)&&!q.ldel&&!q.secdel)confirmKey="";
+  const itemOf=id=>S.plan.lists.find(l=>l.items.some(x=>x.id===id));
+  if(q.iedit){const x=itemOf(q.iedit)?.items.find(x=>x.id===q.iedit);if(x){itemForm={id:x.id,text:x.text};render();document.getElementById("it-text").focus()}return}
+  if((q.act==="isave"||q.act==="idel")&&itemForm){const l=itemOf(itemForm.id),text=itemForm.text.trim().slice(0,80);
+    if(l){if(q.act==="idel")l.items=l.items.filter(x=>x.id!==itemForm.id);else if(!text){document.getElementById("it-text").focus();return}else l.items.find(x=>x.id===itemForm.id).text=text;save()}
+    itemForm=null;render();return}
+  if(q.act==="icancel"){itemForm=null;render();return}
+  if(q.secedit){secForm={id:q.secedit,title:S.plan.dateSecs.find(x=>x.id===q.secedit)?.title||""};open["dates-"+q.secedit]=true;render();document.getElementById("sf-title").focus();return}
+  if(q.act==="seccancel"){secForm=null;render();return}
+  if(q.act==="secsave"&&secForm){const x=S.plan.dateSecs.find(x=>x.id===secForm.id),t=secForm.title.trim().slice(0,40);
+    if(!t){document.getElementById("sf-title").focus();return}if(x){x.title=t;save()}secForm=null;render();return}
+  if(q.secdel){const id=q.secdel;if(confirmKey!=="sd"+id){confirmKey="sd"+id;open["dates-"+id]=true;render();return}
+    if(id==="holiday")S.plan.holBackup=S.plan.events.filter(e=>e.sec===id);
+    if(id==="holiday"||id==="other")S.plan.noSecs=[...new Set([...(S.plan.noSecs||[]),id])];
+    S.plan.events=S.plan.events.filter(e=>e.sec!==id);S.plan.dateSecs=S.plan.dateSecs.filter(x=>x.id!==id);confirmKey="";dateForm=null;secForm=null;save();render();return}
+  if(q.act==="secback"){S.plan.noSecs=(S.plan.noSecs||[]).filter(x=>x!=="holiday");S.plan.dateSecs.unshift({id:"holiday",title:"Public holidays"});
+    S.plan.events=[...S.plan.events,...S.plan.holBackup].sort((a,b)=>a.date.localeCompare(b.date));S.plan.holBackup=[];save();render();return}
   if(q.act==="mnew"||q.medit){const m=q.medit?S.plan.memos.find(m=>m.id===q.medit):{};memoForm={id:m.id||"",kind:m.kind||"note",text:m.text||"",date:m.date||iso(day),cal:!!m.cal};render();if(!m.id)document.getElementById("mf-text").focus();return}
   if(q.mkind&&memoForm){memoForm.kind=q.mkind;render();return}
   if(q.mcal&&memoForm){memoForm.cal=q.mcal==="yes";render();return}
@@ -1820,7 +1913,7 @@ document.addEventListener("click",async e=>{
   if(q.act==="tcancel"){trackForm=null;render();return}
   if(q.act==="tdel"){if(confirmKey!=="tdel"){confirmKey="tdel";b.textContent="Tap again to delete";return}S.plan.trackers=S.plan.trackers.filter(x=>x.id!==trackForm.id);S.plan.trackers.forEach(x=>{if(x.showif===trackForm.id)x.showif=""});trackForm=null;confirmKey="";save();render();return}
   if(q.de!==undefined){const e=S.plan.events.find(x=>x.id===q.de);dateForm={...e,newSec:""};toForm();return}
-  if(q.act==="dateadd"){const m=iso(D(YEAR,month,1));dateForm={id:"",text:"",date:selDay&&+selDay.slice(5,7)===month?selDay:m,sec:"other",newSec:"",ic:"",where:""};toForm();document.getElementById("d-text").focus();return}
+  if(q.act==="dateadd"){const m=iso(D(YEAR,month,1));dateForm={id:"",text:"",date:selDay&&+selDay.slice(5,7)===month?selDay:m,sec:S.plan.dateSecs.some(x=>x.id==="other")?"other":S.plan.dateSecs[0]?.id||"other",newSec:"",ic:"",where:""};toForm();document.getElementById("d-text").focus();return}
   if(q.ic!==undefined&&dateForm){dateForm.ic=q.ic;document.querySelectorAll("[data-ic]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ic===q.ic));return}
   if(q.act==="datesave"){if(!saveDate()){render();scrollTo(0,0);return}render();return}
   if(q.act==="datecancel"){dateForm=null;render();return}
@@ -1834,6 +1927,8 @@ document.addEventListener("click",async e=>{
   else if(q.mv&&["wg","wi","mc","mi","gc","gg","ga","ds"].includes(q.mv))tabMove(q.mv,q.id,+q.d);
   else if(q.mv)move(q.mv,q.id,+q.d);
   else if(q.exp)open[q.exp]=!open[q.exp];
+  else if(q.tickall)tickAll(q.tickall);
+  else if(q.tickundo)undoAll(q.tickundo);
   else if(q.ck)checkTick(q.ck,q.id,q.cid);
   else if(q.ckadd){checkAdd(q.ckadd,q.id,+q.once);return}
   else if(q.cknew){open["ck-"+q.cknew]=true;noting=null;render();document.getElementById("ci-"+q.cknew)?.focus();return}
@@ -1917,6 +2012,7 @@ document.addEventListener("keydown",e=>{const id=e.target.dataset?.li;if(id&&e.k
 document.addEventListener("input",e=>{const who=e.target.dataset.iconfor,f=who&&iconForm(who);if(f){f.ic=e.target.value.trim();document.querySelectorAll(`.icons[data-for="${who}"] button`).forEach(x=>x.setAttribute("aria-pressed",x.dataset.icon===f.ic))}
   if(groupForm&&e.target.dataset.gr)groupForm.title=e.target.value});document.addEventListener("change",goalInput);
 document.addEventListener("change",e=>{const id=e.target.dataset?.ldate,x=id&&S.plan.lists.flatMap(l=>l.items).find(x=>x.id===id);if(x&&e.target.value){x.on=e.target.value;save();render()}});
+document.addEventListener("input",e=>{const d=e.target.dataset||{};if(itemForm&&d.it)itemForm.text=e.target.value;if(secForm&&d.sf)secForm.title=e.target.value});
 const memoInput=e=>{const f=e.target.dataset?.mf;if(memoForm&&f)memoForm[f]=e.target.value};
 document.addEventListener("input",memoInput);document.addEventListener("change",memoInput);
 document.addEventListener("change",e=>{if(e.target.dataset?.hbsel!==undefined){habitOpen=e.target.value;render()}});
